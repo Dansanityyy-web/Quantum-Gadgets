@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Cart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <style>
+    /* Prevent flash of unstyled content */
+    [data-theme="dark"] body {
+      background-color: #0F172A !important;
+      color: #F1F5F9 !important;
+    }
+    [data-theme="dark"] .navbar {
+      background-color: #1E293B !important;
+      border-bottom-color: #334155 !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search gadgets..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart" style="color: var(--primary);">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">
+            <i class="fas fa-user"></i>
+            <span class="profile-status" id="profileStatus"></span>
+          </button>
+          
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-user-info">
+                <span class="dropdown-name" id="dropdownName">Guest</span>
+                <span class="dropdown-email" id="dropdownEmail">guest@quantum.com</span>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="profile.html" class="dropdown-item" id="profileLink">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="orders.html" class="dropdown-item" id="ordersLink">
+              <i class="fas fa-box"></i> My Orders
+              <span class="dropdown-badge" id="orderBadge">0</span>
+            </a>
+            <a href="wishlist.html" class="dropdown-item" id="wishlistLink">
+              <i class="fas fa-heart"></i> Wishlist
+              <span class="dropdown-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="dropdown-badge" id="cartBadgeDropdown">0</span>
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <div class="dropdown-item logout-item" id="logoutDropdown">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CART CONTENT ===== -->
+  <main class="container cart-page">
+    <h1><i class="fas fa-shopping-cart"></i> Your Cart</h1>
+
+    <!-- cart items list -->
+    <div id="cartItemsContainer" class="cart-items">
+      <!-- dynamically rendered -->
+    </div>
+
+    <!-- cart summary -->
+    <div class="cart-summary" id="cartSummary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span id="shipping">₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span><strong>Total</strong></span>
+        <span id="totalAmount"><strong>₹0</strong></span>
+      </div>
+      <button id="emptyCartBtn" class="btn btn-danger" disabled>
+        <i class="fas fa-trash"></i> Empty Cart
+      </button>
+      <!-- Proceed to Checkout - Direct link to checkout.html -->
+      <a href="checkout.html" id="checkoutBtn" class="btn btn-primary" style="display: inline-flex; justify-content: center; align-items: center; width: 100%; text-decoration: none; pointer-events: none; opacity: 0.5;">
+        <i class="fas fa-credit-card"></i> Proceed to Checkout
+      </a>
+    </div>
+
+    <!-- ===== ORDER HISTORY SECTION - HIDDEN FOR GUESTS ===== -->
+    <section class="order-history" id="orderHistorySection">
+      <h2><i class="fas fa-clock-rotate-left"></i> Order History</h2>
+      <div id="orderHistoryContainer">
+        <!-- orders injected by JS - only shown for logged in users -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogoutModal">&times;</span>
+      <div style="text-align: center;">
+        <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+        <h2>Confirm Logout</h2>
+        <p style="color: var(--text-light); margin: 0.5rem 0 1rem;">
+          Are you sure you want to log out?
+        </p>
+        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; text-align: left;">
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>👤 Logged in as</span>
+            <strong id="logoutUserName">Guest</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>🛒 Cart items</span>
+            <strong id="logoutCartCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>❤️ Wishlist items</span>
+            <strong id="logoutWishlistCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>📦 Orders placed</span>
+            <strong id="logoutOrderCount">0</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-light);">
+          <i class="fas fa-info-circle"></i> Your cart and wishlist will be saved for later.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="cancelLogout" style="flex:1;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmLogout" style="flex:1;">
+            <i class="fas fa-sign-out-alt"></i> Yes, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+  (function() {
+    // ============================================
+    // DARK MODE - COMPLETE WORKING FIX
+    // ============================================
+    
+    function initDarkMode() {
+      const darkToggle = document.getElementById('darkToggle');
+      
+      if (!darkToggle) {
+        console.warn('⚠️ Dark toggle button not found in cart!');
+        return;
+      }
+
+      console.log('✅ Dark toggle found in cart!');
+
+      // Function to apply dark mode
+      function applyDarkMode(theme) {
+        const html = document.documentElement;
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          darkToggle.innerHTML = '<i class="fas fa-sun"></i>';
+          localStorage.setItem('quantumTheme', 'dark');
+        } else {
+          html.removeAttribute('data-theme');
+          darkToggle.innerHTML = '<i class="fas fa-moon"></i>';
+          localStorage.setItem('quantumTheme', 'light');
+        }
+        console.log('🌙 Theme applied in cart:', theme);
+      }
+
+      // Load saved theme
+      const savedTheme = localStorage.getItem('quantumTheme');
+      applyDarkMode(savedTheme === 'dark' ? 'dark' : 'light');
+
+      // Remove existing listeners to prevent duplicates
+      darkToggle.removeEventListener('click', handleToggle);
+      
+      // Add click handler
+      function handleToggle(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        applyDarkMode(newTheme);
+        
+        // Update cart UI
+        if (typeof renderCart === 'function') renderCart();
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        if (typeof updateUI === 'function') updateUI();
+        
+        // Show toast notification
+        if (typeof showToast === 'function') {
+          showToast(isDark ? '🌞 Light mode activated' : '🌙 Dark mode activated', 'info');
+        }
+      }
+      
+      darkToggle.addEventListener('click', handleToggle);
+
+      console.log('🌙 Dark mode ready in cart! Current theme:', localStorage.getItem('quantumTheme') || 'light');
+    }
+
+    // ============================================
+    // DOM REFS
+    // ============================================
+    
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const subtotalSpan = document.getElementById('subtotal');
+    const shippingSpan = document.getElementById('shipping');
+    const totalSpan = document.getElementById('totalAmount');
+    const emptyCartBtn = document.getElementById('emptyCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const orderHistoryContainer = document.getElementById('orderHistoryContainer');
+    const orderHistorySection = document.getElementById('orderHistorySection');
+    
+    // Profile dropdown refs
+    const profileBtn = document.getElementById('profileBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const dropdownName = document.getElementById('dropdownName');
+    const dropdownEmail = document.getElementById('dropdownEmail');
+    const logoutDropdown = document.getElementById('logoutDropdown');
+    const logoutModal = document.getElementById('logoutModal');
+    const cancelLogout = document.getElementById('cancelLogout');
+    const confirmLogout = document.getElementById('confirmLogout');
+    const closeLogoutModal = document.getElementById('closeLogoutModal');
+    const profileStatus = document.getElementById('profileStatus');
+
+    // ============================================
+    // PROFILE DROPDOWN TOGGLE
+    // ============================================
+    
+    if (profileBtn && dropdownMenu) {
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.profile-dropdown')) {
+          dropdownMenu.classList.remove('active');
+        }
+      });
+    }
+
+    // ============================================
+    // UPDATE UI BASED ON LOGIN STATE
+    // ============================================
+    
+    function updateUI() {
+      const user = getLoggedInUser();
+      const cartCount = getCartItemCount();
+      const wishlist = getWishlist();
+      const orders = getOrders();
+      const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+
+      if (user) {
+        if (profileStatus) {
+          profileStatus.className = 'profile-status logged-in';
+          profileStatus.title = 'Logged in';
+        }
+        if (dropdownName) dropdownName.textContent = user.name;
+        if (dropdownEmail) dropdownEmail.textContent = user.email;
+        
+        const orderBadge = document.getElementById('orderBadge');
+        const wishlistBadge = document.getElementById('wishlistBadge');
+        const cartBadgeDropdown = document.getElementById('cartBadgeDropdown');
+        const ordersLink = document.getElementById('ordersLink');
+        
+        if (orderBadge) {
+          orderBadge.textContent = userOrders.length;
+          orderBadge.style.display = userOrders.length > 0 ? 'inline-block' : 'none';
+        }
+        if (wishlistBadge) {
+          wishlistBadge.textContent = wishlist.length;
+          wishlistBadge.style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+        }
+        if (cartBadgeDropdown) {
+          cartBadgeDropdown.textContent = cartCount;
+          cartBadgeDropdown.style.display = cartCount > 0 ? 'inline-block' : 'none';
+        }
+        if (ordersLink) ordersLink.style.display = 'flex';
+        if (logoutDropdown) logoutDropdown.style.display = 'flex';
+        
+        // Show order history section for logged in users
+        if (orderHistorySection) {
+          orderHistorySection.style.display = 'block';
+        }
+        
+      } else {
+        if (profileStatus) {
+          profileStatus.className = 'profile-status';
+          profileStatus.title = 'Not logged in';
+        }
+        if (dropdownName) dropdownName.textContent = 'Guest';
+        if (dropdownEmail) dropdownEmail.textContent = 'Not logged in';
+        
+        const orderBadge = document.getElementById('orderBadge');
+        const wishlistBadge = document.getElementById('wishlistBadge');
+        const cartBadgeDropdown = document.getElementById('cartBadgeDropdown');
+        const ordersLink = document.getElementById('ordersLink');
+        
+        if (orderBadge) orderBadge.style.display = 'none';
+        if (wishlistBadge) wishlistBadge.style.display = 'none';
+        if (cartBadgeDropdown) cartBadgeDropdown.style.display = 'none';
+        if (ordersLink) ordersLink.style.display = 'none';
+        if (logoutDropdown) logoutDropdown.style.display = 'none';
+        
+        // HIDE order history section for guest users
+        if (orderHistorySection) {
+          orderHistorySection.style.display = 'none';
+        }
+      }
+    }
+
+    // ============================================
+    // LOGOUT HANDLER
+    // ============================================
+    
+    function showLogoutModal() {
+      const user = getLoggedInUser();
+      const orders = getOrders();
+      const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+      
+      const logoutUserName = document.getElementById('logoutUserName');
+      const logoutCartCount = document.getElementById('logoutCartCount');
+      const logoutWishlistCount = document.getElementById('logoutWishlistCount');
+      const logoutOrderCount = document.getElementById('logoutOrderCount');
+      
+      if (logoutUserName) logoutUserName.textContent = user ? user.name : 'Guest';
+      if (logoutCartCount) logoutCartCount.textContent = getCartItemCount();
+      if (logoutWishlistCount) logoutWishlistCount.textContent = getWishlist().length;
+      if (logoutOrderCount) logoutOrderCount.textContent = userOrders.length;
+      
+      if (logoutModal) {
+        logoutModal.style.display = 'block';
+        if (dropdownMenu) dropdownMenu.classList.remove('active');
+      }
+    }
+
+    if (logoutDropdown) {
+      logoutDropdown.addEventListener('click', showLogoutModal);
+    }
+    
+    if (cancelLogout) {
+      cancelLogout.addEventListener('click', function() {
+        if (logoutModal) logoutModal.style.display = 'none';
+        if (typeof showToast === 'function') showToast('Logout cancelled', 'info');
+      });
+    }
+    
+    if (closeLogoutModal) {
+      closeLogoutModal.addEventListener('click', function() {
+        if (logoutModal) logoutModal.style.display = 'none';
+      });
+    }
+
+    if (confirmLogout) {
+  confirmLogout.addEventListener('click', function() {
+    if (logoutModal) logoutModal.style.display = 'none';
+    if (typeof showToast === 'function') showToast('Logging out...', 'info');
+    setTimeout(() => {
+      logoutUser();
+      updateUI();
+      updateCartBadge();
+      if (typeof renderCart === 'function') renderCart();
+      if (typeof showToast === 'function') showToast('Logged out successfully! 👋', 'success');
+      
+      // 🔐 REDIRECT TO LOGIN PAGE
+      window.location.href = 'login.html';
+    }, 800);
+  });
+}
+
+    // Close modal on outside click
+    window.addEventListener('click', function(e) {
+      if (e.target === logoutModal) logoutModal.style.display = 'none';
+    });
+
+    // ============================================
+    // RENDER CART
+    // ============================================
+    
+    function renderCart() {
+      const cart = getCart();
+      const cartCount = getCartItemCount();
+      
+      // Disable/enable buttons based on cart count
+      if (cartCount === 0) {
+        if (emptyCartBtn) {
+          emptyCartBtn.disabled = true;
+          emptyCartBtn.style.opacity = '0.5';
+          emptyCartBtn.style.cursor = 'not-allowed';
+        }
+        if (checkoutBtn) {
+          checkoutBtn.style.pointerEvents = 'none';
+          checkoutBtn.style.opacity = '0.5';
+        }
+      } else {
+        if (emptyCartBtn) {
+          emptyCartBtn.disabled = false;
+          emptyCartBtn.style.opacity = '1';
+          emptyCartBtn.style.cursor = 'pointer';
+        }
+        if (checkoutBtn) {
+          checkoutBtn.style.pointerEvents = 'auto';
+          checkoutBtn.style.opacity = '1';
+        }
+      }
+
+      if (!cart || cart.length === 0) {
+        if (cartItemsContainer) {
+          cartItemsContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-box-open"></i>
+              <p>Your cart is empty.</p>
+              <a href="index.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          `;
+        }
+        if (subtotalSpan) subtotalSpan.textContent = '₹0';
+        if (shippingSpan) shippingSpan.textContent = '₹0';
+        if (totalSpan) totalSpan.textContent = '₹0';
+        updateCartBadge();
+        return;
+      }
+
+      let html = '';
+      let subtotal = 0;
+      cart.forEach((item, index) => {
+        const product = getProductById(item.id);
+        if (!product) return;
+        const price = product.price || 0;
+        const qty = item.quantity || 1;
+        const total = price * qty;
+        subtotal += total;
+        html += `
+          <div class="cart-item" data-index="${index}">
+            <img src="${product.image || 'assets/images/placeholder.jpg'}" alt="${product.name}" 
+                 onerror="this.src='assets/images/placeholder.jpg'" />
+            <div class="item-details">
+              <h4>${product.name}</h4>
+              <p class="item-price">₹${price.toLocaleString()}</p>
+              <div class="item-actions">
+                <button class="qty-btn" data-id="${product.id}" data-delta="-1">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span class="item-qty">${qty}</span>
+                <button class="qty-btn" data-id="${product.id}" data-delta="1">
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button class="remove-item" data-id="${product.id}">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <div class="item-total">₹${total.toLocaleString()}</div>
+          </div>
+        `;
+      });
+
+      if (cartItemsContainer) cartItemsContainer.innerHTML = html;
+      if (subtotalSpan) subtotalSpan.textContent = `₹${subtotal.toLocaleString()}`;
+      const shipping = subtotal > 0 ? 99 : 0;
+      if (shippingSpan) shippingSpan.textContent = `₹${shipping}`;
+      if (totalSpan) totalSpan.textContent = `₹${(subtotal + shipping).toLocaleString()}`;
+
+      // Attach event listeners
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const id = parseInt(this.dataset.id);
+          const delta = parseInt(this.dataset.delta);
+          updateCartQuantity(id, delta);
+          renderCart();
+          updateCartBadge();
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = parseInt(this.dataset.id);
+          removeFromCart(id);
+          renderCart();
+          updateCartBadge();
+          updateUI();
+        });
+      });
+
+      updateCartBadge();
+      updateUI();
+    }
+
+    // ============================================
+    // EMPTY CART
+    // ============================================
+    
+    if (emptyCartBtn) {
+      emptyCartBtn.addEventListener('click', function() {
+        const cart = getCart();
+        if (!cart || cart.length === 0) {
+          if (typeof showToast === 'function') showToast('Cart is already empty!', 'info');
+          return;
+        }
+        
+        if (confirm('⚠️ Are you sure you want to empty your cart? This action cannot be undone.')) {
+          clearCart();
+          renderCart();
+          updateCartBadge();
+          updateUI();
+          if (typeof showToast === 'function') showToast('Cart emptied successfully', 'info');
+        }
+      });
+    }
+
+    // ============================================
+    // RENDER ORDER HISTORY - ONLY FOR LOGGED IN USERS
+    // ============================================
+    
+    function renderOrderHistory() {
+      const user = getLoggedInUser();
+      
+      // If user is not logged in, hide order history and return
+      if (!user) {
+        if (orderHistorySection) {
+          orderHistorySection.style.display = 'none';
+        }
+        return;
+      }
+      
+      // Show order history for logged in users
+      if (orderHistorySection) {
+        orderHistorySection.style.display = 'block';
+      }
+      
+      const orders = getOrders();
+      const userOrders = orders.filter(o => o.customer.email === user.email);
+      
+      if (!orderHistoryContainer) return;
+      
+      if (userOrders.length === 0) {
+        orderHistoryContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-receipt"></i>
+            <p>No orders yet.</p>
+            <p style="font-size: 0.85rem; color: var(--text-light);">Start shopping to see your orders here!</p>
+          </div>
+        `;
+        return;
+      }
+      
+      let html = '';
+      userOrders.slice().reverse().forEach(order => {
+        const statusClass = order.status || 'processing';
+        const statusIcon = {
+          'processing': '⏳',
+          'shipped': '🚚',
+          'delivered': '✅',
+          'cancelled': '❌'
+        }[statusClass] || '📦';
+        
+        html += `
+          <div class="order-card">
+            <div class="order-header">
+              <span><strong>Order #${order.orderId}</strong></span>
+              <span>${order.date}</span>
+              <span class="order-status status-${statusClass}">${statusIcon} ${statusClass.charAt(0).toUpperCase() + statusClass.slice(1)}</span>
+              <span><strong>₹${order.total.toLocaleString()}</strong></span>
+            </div>
+            <div class="order-items">
+              ${order.items.map(item => `${item.name} × ${item.quantity}`).join(', ')}
+            </div>
+          </div>
+        `;
+      });
+      orderHistoryContainer.innerHTML = html;
+    }
+
+    // ============================================
+    // TOAST
+    // ============================================
+    
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      
+      const existing = container.querySelector('.toast-notification');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      const colors = {
+        success: 'var(--success)',
+        error: 'var(--danger)',
+        info: 'var(--primary)'
+      };
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle'
+      };
+      toast.style.cssText = `
+        background: var(--surface);
+        color: var(--text);
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius);
+        border-left: 4px solid ${colors[type]};
+        box-shadow: var(--shadow-lg);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 500;
+        animation: slideUp 0.3s ease;
+        max-width: 400px;
+      `;
+      toast.innerHTML = `
+        <i class="fas ${icons[type]}" style="color: ${colors[type]};"></i>
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4000);
+    }
+
+    // ============================================
+    // CART BADGE
+    // ============================================
+    
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (badge) {
+        const count = getCartItemCount();
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'inline-block' : 'none';
+      }
+      const dropdownBadge = document.getElementById('cartBadgeDropdown');
+      if (dropdownBadge) {
+        const count = getCartItemCount();
+        dropdownBadge.textContent = count;
+        dropdownBadge.style.display = count > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    // ============================================
+    // INIT - Run when DOM is ready
+    // ============================================
+    
+    function init() {
+      console.log('🛒 Initializing Cart page...');
+      
+      // Initialize dark mode
+      initDarkMode();
+      
+      // Render cart
+      renderCart();
+      
+      // Render order history
+      renderOrderHistory();
+      
+      // Update cart badge
+      updateCartBadge();
+      
+      // Update UI
+      updateUI();
+
+      console.log('🛒 Cart page loaded successfully!');
+    }
+
+    // Run when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</body>
+</html>

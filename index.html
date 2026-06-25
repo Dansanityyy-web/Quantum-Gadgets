@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <style>
+    /* Prevent flash of unstyled content */
+    [data-theme="dark"] body {
+      background-color: #0F172A !important;
+      color: #F1F5F9 !important;
+    }
+    [data-theme="dark"] .navbar {
+      background-color: #1E293B !important;
+      border-bottom-color: #334155 !important;
+    }
+    body, .navbar, .product-card, .order-card, .auth-container {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    
+    /* Guest Mode Button Styles - CLICKABLE */
+    .btn-guest-mode {
+      position: relative;
+      cursor: pointer !important;
+      pointer-events: auto !important;
+    }
+    
+    .btn-guest-mode .guest-lock-icon {
+      font-size: 0.7rem;
+      margin-left: 0.25rem;
+      opacity: 0.7;
+    }
+    
+    .btn-guest-mode:hover {
+      transform: scale(1.02);
+    }
+    
+    .btn-guest-mode:active {
+      transform: scale(0.95);
+    }
+
+    /* ===== CUSTOM GUEST MODAL ===== */
+    .guest-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .guest-modal-overlay.active {
+      display: flex;
+    }
+    
+    .guest-modal-box {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: scaleIn 0.3s ease;
+      border: 1px solid var(--border);
+    }
+    
+    .guest-modal-box .modal-icon {
+      font-size: 3.5rem;
+      color: var(--danger);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .guest-modal-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    
+    .guest-modal-box p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .guest-modal-box .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .guest-modal-box .modal-actions .btn {
+      width: 100%;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    
+    .guest-modal-box .modal-actions .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+    }
+    
+    .guest-modal-box .modal-actions .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    }
+    
+    .guest-modal-box .modal-actions .btn-secondary {
+      background: var(--background);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    
+    .guest-modal-box .modal-actions .btn-secondary:hover {
+      background: var(--border);
+    }
+    
+    .guest-modal-box .modal-actions .btn-dismiss {
+      background: none;
+      color: var(--text-light);
+      border: none;
+      font-size: 0.85rem;
+      padding: 0.4rem;
+    }
+    
+    .guest-modal-box .modal-actions .btn-dismiss:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+    
+    .guest-modal-box .modal-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.8rem;
+      margin: 0.25rem 0;
+    }
+    
+    .guest-modal-box .modal-divider::before,
+    .guest-modal-box .modal-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .guest-modal-box .modal-divider::before {
+      margin-right: 0.75rem;
+    }
+    
+    .guest-modal-box .modal-divider::after {
+      margin-left: 0.75rem;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Dark mode styles for guest modal */
+    [data-theme="dark"] .guest-modal-box {
+      background: #1E293B;
+      border-color: #334155;
+    }
+    
+    [data-theme="dark"] .guest-modal-box .modal-actions .btn-secondary {
+      background: #0F172A;
+      color: #F1F5F9;
+      border-color: #334155;
+    }
+    
+    [data-theme="dark"] .guest-modal-box .modal-actions .btn-secondary:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search gadgets..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        
+        <!-- Enhanced Profile Link with Status Indicator -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">
+            <i class="fas fa-user"></i>
+            <span class="profile-status" id="profileStatus"></span>
+          </button>
+          
+          <!-- Dropdown Menu -->
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header" id="dropdownHeader">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-user-info">
+                <span class="dropdown-name" id="dropdownName">Guest</span>
+                <span class="dropdown-email" id="dropdownEmail">guest@quantum.com</span>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="profile.html" class="dropdown-item" id="profileLink">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="orders.html" class="dropdown-item" id="ordersLink">
+              <i class="fas fa-box"></i> My Orders
+              <span class="dropdown-badge" id="orderBadge">0</span>
+            </a>
+            <a href="wishlist.html" class="dropdown-item" id="wishlistLink">
+              <i class="fas fa-heart"></i> Wishlist
+              <span class="dropdown-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="dropdown-badge" id="cartBadgeDropdown">0</span>
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <div class="dropdown-item logout-item" id="logoutDropdown">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+    <!-- Welcome Banner (Dynamic) -->
+    <div class="welcome-banner" id="welcomeBanner">
+      <div class="welcome-text">
+        <h2 id="welcomeMessage">Welcome to Quantum Gadgets! 🚀</h2>
+        <p id="welcomeSubtext">Powering the Future, One Device at a Time.</p>
+      </div>
+      <div class="welcome-actions">
+        <a href="#productGrid" class="btn btn-primary">
+          <i class="fas fa-shopping-bag"></i> Shop Now
+        </a>
+        <a href="profile.html" class="btn btn-secondary" id="welcomeProfileBtn">
+          <i class="fas fa-user"></i> View Profile
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero / Featured -->
+    <section class="hero">
+      <h1>Powering the Future, <br />One Device at a Time.</h1>
+      <p>Explore the latest in laptops, smartphones, gaming & accessories.</p>
+    </section>
+
+    <!-- Category filter + sorting -->
+    <div class="filter-bar">
+      <div class="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Laptop">Laptops</button>
+        <button class="filter-btn" data-category="Smartphone">Smartphones</button>
+        <button class="filter-btn" data-category="Accessories">Accessories</button>
+        <button class="filter-btn" data-category="Gaming">Gaming</button>
+      </div>
+      <div class="sort-options">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low→High</option>
+          <option value="price-desc">Price: High→Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <section class="product-grid" id="productGrid">
+      <!-- products injected by JS -->
+    </section>
+
+    <!-- Wishlist section -->
+    <section class="wishlist-section">
+      <h2><i class="fas fa-heart" style="color: var(--danger);"></i> Your Wishlist</h2>
+      <div id="wishlistContainer" class="product-grid wishlist-grid">
+        <!-- wishlist items injected -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== GUEST MODAL (Single Alert Replacement) ===== -->
+  <div class="guest-modal-overlay" id="guestModal">
+    <div class="guest-modal-box">
+      <span class="modal-icon">🔐</span>
+      <h2 id="guestModalTitle">Sign in Required</h2>
+      <p id="guestModalMessage">Please sign in to add items to your cart.</p>
+      
+      <div class="modal-actions">
+        <a href="login.html" class="btn btn-primary">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </a>
+        <div class="modal-divider">or</div>
+        <a href="register.html" class="btn btn-secondary">
+          <i class="fas fa-user-plus"></i> Create Account
+        </a>
+        <button class="btn-dismiss" id="guestModalDismiss">Continue as Guest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogoutModal">&times;</span>
+      <div style="text-align: center;">
+        <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+        <h2>Confirm Logout</h2>
+        <p style="color: var(--text-light); margin: 0.5rem 0 1rem;">
+          Are you sure you want to log out?
+        </p>
+        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; text-align: left;">
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>👤 Logged in as</span>
+            <strong id="logoutUserName">Guest</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>🛒 Cart items</span>
+            <strong id="logoutCartCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>❤️ Wishlist items</span>
+            <strong id="logoutWishlistCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>📦 Orders placed</span>
+            <strong id="logoutOrderCount">0</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-light);">
+          <i class="fas fa-info-circle"></i> Your cart and wishlist will be saved for later.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="cancelLogout" style="flex:1;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmLogout" style="flex:1;">
+            <i class="fas fa-sign-out-alt"></i> Yes, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    (function() {
+      // ============================================
+      // DARK MODE - COMPLETE WORKING FIX
+      // ============================================
+      
+      function initDarkMode() {
+        const darkToggle = document.getElementById('darkToggle');
+        if (!darkToggle) {
+          console.warn('⚠️ Dark toggle button not found!');
+          return;
+        }
+
+        function applyDarkMode(theme) {
+          const html = document.documentElement;
+          if (theme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            darkToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('quantumTheme', 'dark');
+          } else {
+            html.removeAttribute('data-theme');
+            darkToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('quantumTheme', 'light');
+          }
+        }
+
+        const savedTheme = localStorage.getItem('quantumTheme');
+        applyDarkMode(savedTheme === 'dark' ? 'dark' : 'light');
+
+        darkToggle.removeEventListener('click', handleToggle);
+        
+        function handleToggle(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          applyDarkMode(isDark ? 'light' : 'dark');
+          if (typeof updateCartBadge === 'function') updateCartBadge();
+          if (typeof updateUI === 'function') updateUI();
+          if (typeof showToast === 'function') {
+            showToast(isDark ? '🌞 Light mode activated' : '🌙 Dark mode activated', 'info');
+          }
+        }
+        
+        darkToggle.addEventListener('click', handleToggle);
+
+        // Listen for system preference changes
+        const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        darkModeMediaQuery.addEventListener('change', function(e) {
+          if (!localStorage.getItem('quantumTheme')) {
+            applyDarkMode(e.matches ? 'dark' : 'light');
+          }
+        });
+      }
+
+      // ============================================
+      // GUEST MODAL - SINGLE ALERT REPLACEMENT
+      // ============================================
+      
+      function isGuest() {
+        return !getLoggedInUser();
+      }
+
+      function showGuestModal(action, productName = '') {
+        const modal = document.getElementById('guestModal');
+        const title = document.getElementById('guestModalTitle');
+        const message = document.getElementById('guestModalMessage');
+        
+        const messages = {
+          'cart': {
+            title: '🔐 Sign in to Add to Cart',
+            message: `Please sign in to add "${productName}" to your cart. Your cart items will be saved for later.`
+          },
+          'wishlist': {
+            title: '❤️ Sign in to Save to Wishlist',
+            message: `Please sign in to save "${productName}" to your wishlist. Your wishlist will be permanently saved.`
+          },
+          'checkout': {
+            title: '💳 Sign in to Checkout',
+            message: 'Please sign in to complete your purchase. Your cart items will be saved for later.'
+          },
+          'profile': {
+            title: '👤 Sign in to View Profile',
+            message: 'Please sign in to view and manage your profile settings.'
+          },
+          'orders': {
+            title: '📦 Sign in to View Orders',
+            message: 'Please sign in to view your order history and track deliveries.'
+          },
+          'default': {
+            title: '🔐 Sign in Required',
+            message: 'Please sign in to access this feature.'
+          }
+        };
+        
+        const msg = messages[action] || messages['default'];
+        title.textContent = msg.title;
+        message.textContent = msg.message;
+        
+        modal.classList.add('active');
+      }
+
+      // Close guest modal
+      document.getElementById('guestModalDismiss').addEventListener('click', function() {
+        document.getElementById('guestModal').classList.remove('active');
+      });
+
+      // Close modal on outside click
+      document.getElementById('guestModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+        }
+      });
+
+      // ============================================
+      // OVERRIDE CART FUNCTIONS FOR GUEST MODE
+      // ============================================
+      
+      // Store original functions
+      const originalAddToCart = window.addToCart;
+      const originalToggleWishlist = window.toggleWishlist;
+      const originalRenderProducts = window.renderProducts;
+      const originalRenderWishlist = window.renderWishlist;
+
+      // Override addToCart with guest modal
+      window.addToCart = function(productId, quantity = 1) {
+        if (isGuest()) {
+          const product = getProductById(productId);
+          const productName = product ? product.name : 'this item';
+          showGuestModal('cart', productName);
+          return { success: false, message: 'Please sign in to add items to your cart.' };
+        }
+        return originalAddToCart(productId, quantity);
+      };
+
+      // Override toggleWishlist with guest modal
+      window.toggleWishlist = function(productId) {
+        if (isGuest()) {
+          const product = getProductById(productId);
+          const productName = product ? product.name : 'this item';
+          showGuestModal('wishlist', productName);
+          return;
+        }
+        return originalToggleWishlist(productId);
+      };
+
+      // Override renderProducts - KEEP BUTTONS CLICKABLE
+      window.renderProducts = function(products) {
+        if (originalRenderProducts) {
+          originalRenderProducts(products);
+        }
+        
+        if (isGuest()) {
+          document.querySelectorAll('.product-card .btn-add-cart').forEach(btn => {
+            btn.classList.add('btn-guest-mode');
+            btn.title = 'Click to add to cart (Guest Mode)';
+            if (!btn.querySelector('.guest-lock-icon')) {
+              const lockIcon = document.createElement('span');
+              lockIcon.className = 'guest-lock-icon';
+              lockIcon.textContent = '🔐';
+              btn.appendChild(lockIcon);
+            }
+          });
+          document.querySelectorAll('.product-card .btn-wishlist').forEach(btn => {
+            btn.classList.add('btn-guest-mode');
+            btn.title = 'Click to add to wishlist (Guest Mode)';
+            if (!btn.querySelector('.guest-lock-icon')) {
+              const lockIcon = document.createElement('span');
+              lockIcon.className = 'guest-lock-icon';
+              lockIcon.textContent = '🔐';
+              btn.appendChild(lockIcon);
+            }
+          });
+        }
+        updateUI();
+      };
+
+      // Override renderWishlist - KEEP BUTTONS CLICKABLE
+      window.renderWishlist = function() {
+        if (originalRenderWishlist) {
+          originalRenderWishlist();
+        }
+        if (isGuest()) {
+          document.querySelectorAll('.wishlist-grid .btn-add-cart').forEach(btn => {
+            btn.classList.add('btn-guest-mode');
+            btn.title = 'Click to add to cart (Guest Mode)';
+            if (!btn.querySelector('.guest-lock-icon')) {
+              const lockIcon = document.createElement('span');
+              lockIcon.className = 'guest-lock-icon';
+              lockIcon.textContent = '🔐';
+              btn.appendChild(lockIcon);
+            }
+          });
+          document.querySelectorAll('.wishlist-grid .btn-wishlist').forEach(btn => {
+            btn.classList.add('btn-guest-mode');
+            btn.title = 'Click to remove from wishlist (Guest Mode)';
+            if (!btn.querySelector('.guest-lock-icon')) {
+              const lockIcon = document.createElement('span');
+              lockIcon.className = 'guest-lock-icon';
+              lockIcon.textContent = '🔐';
+              btn.appendChild(lockIcon);
+            }
+          });
+        }
+        updateUI();
+      };
+
+      // ============================================
+      // PROFILE DROPDOWN
+      // ============================================
+      
+      function initProfileDropdown() {
+        const profileBtn = document.getElementById('profileBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        
+        if (profileBtn && dropdownMenu) {
+          profileBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+          });
+
+          document.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-dropdown')) {
+              dropdownMenu.classList.remove('active');
+            }
+          });
+        }
+      }
+
+      // ============================================
+      // UPDATE UI BASED ON LOGIN STATE
+      // ============================================
+      
+      function updateUI() {
+        const user = getLoggedInUser();
+        const cartCount = getCartItemCount();
+        const wishlist = getWishlist();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+
+        const profileStatus = document.getElementById('profileStatus');
+        const dropdownName = document.getElementById('dropdownName');
+        const dropdownEmail = document.getElementById('dropdownEmail');
+        const orderBadge = document.getElementById('orderBadge');
+        const wishlistBadge = document.getElementById('wishlistBadge');
+        const cartBadgeDropdown = document.getElementById('cartBadgeDropdown');
+        const ordersLink = document.getElementById('ordersLink');
+        const logoutDropdown = document.getElementById('logoutDropdown');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const welcomeSubtext = document.getElementById('welcomeSubtext');
+        const welcomeProfileBtn = document.getElementById('welcomeProfileBtn');
+
+        if (user) {
+          if (profileStatus) {
+            profileStatus.className = 'profile-status logged-in';
+            profileStatus.title = 'Logged in';
+          }
+          if (dropdownName) dropdownName.textContent = user.name;
+          if (dropdownEmail) dropdownEmail.textContent = user.email;
+          if (welcomeMessage) welcomeMessage.textContent = `Welcome back, ${user.name}! 👋`;
+          if (welcomeSubtext) {
+            welcomeSubtext.textContent = `You have ${userOrders.length} orders, ${wishlist.length} wishlist items, and ${cartCount} items in your cart.`;
+          }
+          if (welcomeProfileBtn) {
+            welcomeProfileBtn.style.display = 'inline-flex';
+            welcomeProfileBtn.innerHTML = `<i class="fas fa-user"></i> My Profile`;
+            welcomeProfileBtn.href = 'profile.html';
+          }
+          if (orderBadge) {
+            orderBadge.textContent = userOrders.length;
+            orderBadge.style.display = userOrders.length > 0 ? 'inline-block' : 'none';
+          }
+          if (wishlistBadge) {
+            wishlistBadge.textContent = wishlist.length;
+            wishlistBadge.style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+          }
+          if (cartBadgeDropdown) {
+            cartBadgeDropdown.textContent = cartCount;
+            cartBadgeDropdown.style.display = cartCount > 0 ? 'inline-block' : 'none';
+          }
+          if (ordersLink) ordersLink.style.display = 'flex';
+          if (logoutDropdown) logoutDropdown.style.display = 'flex';
+          
+        } else {
+          if (profileStatus) {
+            profileStatus.className = 'profile-status';
+            profileStatus.title = 'Guest Mode - Sign in to unlock all features';
+          }
+          if (dropdownName) dropdownName.textContent = 'Guest';
+          if (dropdownEmail) dropdownEmail.textContent = 'Sign in to unlock full access 🔐';
+          if (welcomeMessage) welcomeMessage.textContent = 'Welcome to Quantum Gadgets! 🚀';
+          if (welcomeSubtext) welcomeSubtext.textContent = 'Sign in to save your cart, wishlist, and track orders.';
+          if (welcomeProfileBtn) {
+            welcomeProfileBtn.style.display = 'inline-flex';
+            welcomeProfileBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Sign In`;
+            welcomeProfileBtn.href = 'login.html';
+          }
+          if (orderBadge) orderBadge.style.display = 'none';
+          if (wishlistBadge) wishlistBadge.style.display = 'none';
+          if (cartBadgeDropdown) cartBadgeDropdown.style.display = 'none';
+          if (ordersLink) ordersLink.style.display = 'none';
+          if (logoutDropdown) logoutDropdown.style.display = 'none';
+        }
+      }
+
+      // ============================================
+      // LOGOUT HANDLER WITH REDIRECT
+      // ============================================
+      
+      function initLogout() {
+        const logoutModal = document.getElementById('logoutModal');
+        const logoutDropdown = document.getElementById('logoutDropdown');
+        const cancelLogout = document.getElementById('cancelLogout');
+        const confirmLogout = document.getElementById('confirmLogout');
+        const closeLogoutModal = document.getElementById('closeLogoutModal');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        function showLogoutModal() {
+          const user = getLoggedInUser();
+          const orders = getOrders();
+          const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+          
+          const logoutUserName = document.getElementById('logoutUserName');
+          const logoutCartCount = document.getElementById('logoutCartCount');
+          const logoutWishlistCount = document.getElementById('logoutWishlistCount');
+          const logoutOrderCount = document.getElementById('logoutOrderCount');
+          
+          if (logoutUserName) logoutUserName.textContent = user ? user.name : 'Guest';
+          if (logoutCartCount) logoutCartCount.textContent = getCartItemCount();
+          if (logoutWishlistCount) logoutWishlistCount.textContent = getWishlist().length;
+          if (logoutOrderCount) logoutOrderCount.textContent = userOrders.length;
+          
+          if (logoutModal) {
+            logoutModal.style.display = 'block';
+            if (dropdownMenu) dropdownMenu.classList.remove('active');
+          }
+        }
+
+        if (logoutDropdown) {
+          logoutDropdown.addEventListener('click', showLogoutModal);
+        }
+        
+        if (cancelLogout) {
+          cancelLogout.addEventListener('click', function() {
+            if (logoutModal) logoutModal.style.display = 'none';
+            if (typeof showToast === 'function') showToast('Logout cancelled', 'info');
+          });
+        }
+        
+        if (closeLogoutModal) {
+          closeLogoutModal.addEventListener('click', function() {
+            if (logoutModal) logoutModal.style.display = 'none';
+          });
+        }
+
+        if (confirmLogout) {
+          confirmLogout.addEventListener('click', function() {
+            if (logoutModal) logoutModal.style.display = 'none';
+            if (typeof showToast === 'function') showToast('Logging out...', 'info');
+            setTimeout(() => {
+              logoutUser();
+              updateUI();
+              updateCartBadge();
+              if (typeof renderProducts === 'function') {
+                renderProducts(getFilteredAndSortedProducts());
+              }
+              if (typeof renderWishlist === 'function') renderWishlist();
+              if (typeof syncAuthLink === 'function') syncAuthLink();
+              if (typeof showToast === 'function') {
+                showToast('Logged out successfully! 👋', 'success');
+              }
+              setTimeout(function() {
+                window.location.href = 'login.html';
+              }, 500);
+            }, 500);
+          });
+        }
+
+        window.addEventListener('click', function(e) {
+          if (e.target === logoutModal) logoutModal.style.display = 'none';
+        });
+      }
+
+      // ============================================
+      // OVERRIDE FUNCTIONS TO UPDATE UI
+      // ============================================
+      
+      function overrideFunctions() {
+        const originalSyncAuthLink = window.syncAuthLink;
+
+        window.syncAuthLink = function() {
+          if (originalSyncAuthLink) originalSyncAuthLink();
+          updateUI();
+        };
+      }
+
+      // ============================================
+      // TOAST NOTIFICATION
+      // ============================================
+      
+      function initToast() {
+        if (typeof showToast !== 'function') {
+          window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            const colors = {
+              success: 'var(--success)',
+              error: 'var(--danger)',
+              info: 'var(--primary)'
+            };
+            const icons = {
+              success: 'fa-check-circle',
+              error: 'fa-exclamation-circle',
+              info: 'fa-info-circle'
+            };
+            toast.style.cssText = `
+              background: var(--surface);
+              color: var(--text);
+              padding: 0.75rem 1.25rem;
+              border-radius: var(--radius);
+              border-left: 4px solid ${colors[type] || colors.info};
+              box-shadow: var(--shadow-lg);
+              margin-bottom: 0.75rem;
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              font-weight: 500;
+              animation: slideUp 0.3s ease;
+              max-width: 400px;
+            `;
+            toast.innerHTML = `
+              <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info};"></i>
+              <span>${message}</span>
+              <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+              if (toast.parentElement) toast.remove();
+            }, 4000);
+          };
+        }
+      }
+
+      // ============================================
+      // CART BADGE UPDATE
+      // ============================================
+      
+      function updateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const count = getCartItemCount();
+          badge.textContent = count;
+          badge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+        const dropdownBadge = document.getElementById('cartBadgeDropdown');
+        if (dropdownBadge) {
+          const count = getCartItemCount();
+          dropdownBadge.textContent = count;
+          dropdownBadge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      // ============================================
+      // INIT
+      // ============================================
+      
+      function init() {
+        console.log('🚀 Initializing Quantum Gadgets...');
+        console.log('💡 Guest mode: SINGLE MODAL with Sign In/Register/Dismiss');
+        
+        initDarkMode();
+        initProfileDropdown();
+        initLogout();
+        overrideFunctions();
+        initToast();
+        
+        if (typeof getProducts === 'function') {
+          const products = getProducts();
+          if (typeof renderProducts === 'function') renderProducts(products);
+        }
+
+        if (typeof renderWishlist === 'function') renderWishlist();
+        updateCartBadge();
+        updateUI();
+
+        console.log('✅ Quantum Gadgets ready!');
+        console.log('🌙 Current theme:', localStorage.getItem('quantumTheme') || 'light');
+        console.log('👤 User mode:', isGuest() ? '🔴 Guest' : '🟢 Logged In');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

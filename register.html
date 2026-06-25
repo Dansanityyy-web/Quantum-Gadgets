@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== SIMPLE NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container" style="justify-content: center;">
+      <a href="index.html" class="nav-brand" style="font-size: 1.5rem;">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== REGISTER FORM ===== -->
+  <main class="container auth-page">
+    <div class="auth-container">
+      <h2>
+        <i class="fas fa-user-plus"></i> Create Account
+      </h2>
+      <p class="auth-subtitle">Join the future of gadgets today</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">
+            <i class="fas fa-user"></i> Full Name
+          </label>
+          <input type="text" id="regName" placeholder="John Doe" required />
+          <i class="fas fa-user input-icon"></i>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">
+            <i class="fas fa-envelope"></i> Email Address
+          </label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+          <i class="fas fa-envelope input-icon"></i>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">
+            <i class="fas fa-lock"></i> Password
+          </label>
+          <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6" />
+          <i class="fas fa-lock input-icon"></i>
+          <div class="password-strength" id="passwordStrength">
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <span class="strength-text">Weak</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regConfirm">
+            <i class="fas fa-check-circle"></i> Confirm Password
+          </label>
+          <input type="password" id="regConfirm" placeholder="••••••••" required />
+          <i class="fas fa-check-circle input-icon"></i>
+        </div>
+
+        <div class="form-footer">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400; font-size: 0.85rem;">
+            <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary);" required />
+            I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms & Conditions</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div id="registerMessage" class="auth-message"></div>
+
+      <div class="auth-switch">
+        Already have an account? 
+        <a href="login.html">Sign In</a>
+      </div>
+
+      <!-- Social Login (Optional) -->
+      <div class="social-login">
+        <p>Or sign up with</p>
+        <div class="social-btns">
+          <button class="google"><i class="fab fa-google"></i></button>
+          <button class="facebook"><i class="fab fa-facebook-f"></i></button>
+          <button class="github"><i class="fab fa-github"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    (function() {
+      const registerForm = document.getElementById('registerForm');
+      const registerMessage = document.getElementById('registerMessage');
+      const regPassword = document.getElementById('regPassword');
+      const regConfirm = document.getElementById('regConfirm');
+
+      if (getLoggedInUser()) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // ===== PASSWORD STRENGTH =====
+      regPassword.addEventListener('input', function() {
+        const password = this.value;
+        const bars = document.querySelectorAll('.strength-bar');
+        const text = document.querySelector('.strength-text');
+        
+        if (password.length === 0) {
+          bars.forEach(bar => {
+            bar.className = 'strength-bar';
+          });
+          text.textContent = '';
+          return;
+        }
+        
+        let strength = 0;
+        if (password.length >= 6) strength++;
+        if (password.length >= 10) strength++;
+        if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+        if (/\d/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+        
+        const levels = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+        const classes = ['', 'weak', 'medium', 'strong', 'strong', 'strong'];
+        
+        bars.forEach((bar, index) => {
+          if (index < strength) {
+            bar.className = `strength-bar active ${classes[strength]}`;
+          } else {
+            bar.className = 'strength-bar';
+          }
+        });
+        
+        text.textContent = strength > 0 ? levels[strength] : '';
+        text.style.color = strength > 3 ? 'var(--success)' : strength > 1 ? '#F59E0B' : 'var(--danger)';
+      });
+
+      // ===== PASSWORD MATCH =====
+      regConfirm.addEventListener('input', function() {
+        const password = regPassword.value;
+        const confirm = this.value;
+        
+        if (confirm.length > 0 && password !== confirm) {
+          this.style.borderColor = 'var(--danger)';
+          this.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.1)';
+        } else if (confirm.length > 0) {
+          this.style.borderColor = 'var(--success)';
+          this.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.1)';
+        } else {
+          this.style.borderColor = '';
+          this.style.boxShadow = '';
+        }
+      });
+
+      // ===== REGISTER SUBMIT =====
+      registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
+        const confirm = document.getElementById('regConfirm').value.trim();
+
+        registerMessage.className = 'auth-message';
+        registerMessage.innerHTML = '';
+
+        if (!name || !email || !password || !confirm) {
+          registerMessage.className = 'auth-message error';
+          registerMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> All fields are required.';
+          return;
+        }
+
+        if (password.length < 6) {
+          registerMessage.className = 'auth-message error';
+          registerMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Password must be at least 6 characters.';
+          return;
+        }
+
+        if (password !== confirm) {
+          registerMessage.className = 'auth-message error';
+          registerMessage.innerHTML = '<i class="fas fa-times-circle"></i> Passwords do not match.';
+          return;
+        }
+
+        const result = registerUser(name, email, password);
+        
+        if (result.success) {
+          registerMessage.className = 'auth-message success';
+          registerMessage.innerHTML = '<i class="fas fa-check-circle"></i> Registration successful! Redirecting...';
+          
+          document.getElementById('regName').value = '';
+          document.getElementById('regEmail').value = '';
+          document.getElementById('regPassword').value = '';
+          document.getElementById('regConfirm').value = '';
+          
+          setTimeout(() => {
+            window.location.href = 'login.html?registered=true';
+          }, 1500);
+        } else {
+          registerMessage.className = 'auth-message error';
+          registerMessage.innerHTML = '<i class="fas fa-times-circle"></i> ' + (result.message || 'Registration failed.');
+        }
+      });
+
+      // Apply dark mode if saved
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</body>
+</html>

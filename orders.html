@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · My Orders</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search orders..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">
+            <i class="fas fa-user"></i>
+            <span class="profile-status" id="profileStatus"></span>
+          </button>
+          
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-user-info">
+                <span class="dropdown-name" id="dropdownName">Guest</span>
+                <span class="dropdown-email" id="dropdownEmail">guest@quantum.com</span>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="profile.html" class="dropdown-item">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="orders.html" class="dropdown-item" style="color: var(--primary);">
+              <i class="fas fa-box"></i> My Orders
+              <span class="dropdown-badge" id="orderBadge">0</span>
+            </a>
+            <a href="wishlist.html" class="dropdown-item">
+              <i class="fas fa-heart"></i> Wishlist
+              <span class="dropdown-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="dropdown-badge" id="cartBadgeDropdown">0</span>
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <div class="dropdown-item logout-item" id="logoutDropdown">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ORDERS PAGE ===== -->
+  <main class="container orders-page">
+    <!-- Page Header -->
+    <div class="orders-header">
+      <h1><i class="fas fa-box"></i> My Orders</h1>
+      <p>Track and manage all your orders in one place</p>
+    </div>
+
+    <!-- Order Statistics -->
+    <div class="order-stats">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(124, 58, 237, 0.1); color: var(--primary);">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="totalOrdersStat">0</span>
+          <span class="stat-label">Total Orders</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(251, 191, 36, 0.1); color: #F59E0B;">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="processingOrders">0</span>
+          <span class="stat-label">Processing</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(34, 211, 238, 0.1); color: var(--accent);">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="shippedOrders">0</span>
+          <span class="stat-label">Shipped</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="deliveredOrders">0</span>
+          <span class="stat-label">Delivered</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="orders-filters">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Orders</button>
+        <button class="filter-btn" data-filter="processing">Processing</button>
+        <button class="filter-btn" data-filter="shipped">Shipped</button>
+        <button class="filter-btn" data-filter="delivered">Delivered</button>
+        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-secondary btn-sm" id="sortOrdersBtn">
+          <i class="fas fa-sort"></i> Sort
+        </button>
+        <button class="btn btn-secondary btn-sm" id="refreshOrdersBtn">
+          <i class="fas fa-sync"></i> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Results Info -->
+    <div id="searchInfo" class="search-info" style="display: none;">
+      <span id="searchResultText">Showing 0 orders</span>
+      <button class="btn btn-sm btn-secondary" id="clearSearchBtn">
+        <i class="fas fa-times"></i> Clear Search
+      </button>
+    </div>
+
+    <!-- Orders List -->
+    <div id="ordersContainer" class="orders-container">
+      <!-- Orders injected by JS -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <!-- Pagination controls -->
+    </div>
+  </main>
+
+  <!-- ===== ORDER DETAIL MODAL ===== -->
+  <div id="orderDetailModal" class="modal">
+    <div class="modal-content order-detail-modal">
+      <span class="close-modal" id="closeOrderDetail">&times;</span>
+      <div id="orderDetailContent">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogoutModal">&times;</span>
+      <div style="text-align: center;">
+        <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+        <h2>Confirm Logout</h2>
+        <p style="color: var(--text-light); margin: 0.5rem 0 1rem;">
+          Are you sure you want to log out?
+        </p>
+        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; text-align: left;">
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>👤 Logged in as</span>
+            <strong id="logoutUserName">Guest</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>🛒 Cart items</span>
+            <strong id="logoutCartCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>❤️ Wishlist items</span>
+            <strong id="logoutWishlistCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>📦 Orders placed</span>
+            <strong id="logoutOrderCount">0</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-light);">
+          <i class="fas fa-info-circle"></i> Your cart and wishlist will be saved for later.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="cancelLogout" style="flex:1;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmLogout" style="flex:1;">
+            <i class="fas fa-sign-out-alt"></i> Yes, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    (function() {
+      // ===== CHECK LOGIN =====
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // ===== DOM REFS =====
+      const ordersContainer = document.getElementById('ordersContainer');
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+      const searchInfo = document.getElementById('searchInfo');
+      const searchResultText = document.getElementById('searchResultText');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const refreshBtn = document.getElementById('refreshOrdersBtn');
+      const sortBtn = document.getElementById('sortOrdersBtn');
+      const pagination = document.getElementById('pagination');
+
+      // Profile dropdown refs
+      const profileBtn = document.getElementById('profileBtn');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      const dropdownName = document.getElementById('dropdownName');
+      const dropdownEmail = document.getElementById('dropdownEmail');
+      const profileStatus = document.getElementById('profileStatus');
+      const logoutDropdown = document.getElementById('logoutDropdown');
+      const logoutModal = document.getElementById('logoutModal');
+      const cancelLogout = document.getElementById('cancelLogout');
+      const confirmLogout = document.getElementById('confirmLogout');
+      const closeLogoutModal = document.getElementById('closeLogoutModal');
+
+      // ===== STATE =====
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let currentSort = 'newest';
+      let currentPage = 1;
+      const itemsPerPage = 5;
+
+      // ===== PROFILE DROPDOWN =====
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.profile-dropdown')) {
+          dropdownMenu.classList.remove('active');
+        }
+      });
+
+      // ===== UPDATE UI =====
+      function updateUI() {
+        const user = getLoggedInUser();
+        const cartCount = getCartItemCount();
+        const wishlist = getWishlist();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+
+        if (user) {
+          profileStatus.className = 'profile-status logged-in';
+          profileStatus.title = 'Logged in';
+          dropdownName.textContent = user.name;
+          dropdownEmail.textContent = user.email;
+          
+          document.getElementById('orderBadge').textContent = userOrders.length;
+          document.getElementById('orderBadge').style.display = userOrders.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('wishlistBadge').textContent = wishlist.length;
+          document.getElementById('wishlistBadge').style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('cartBadgeDropdown').textContent = cartCount;
+          document.getElementById('cartBadgeDropdown').style.display = cartCount > 0 ? 'inline-block' : 'none';
+          logoutDropdown.style.display = 'flex';
+        } else {
+          profileStatus.className = 'profile-status';
+          profileStatus.title = 'Not logged in';
+          dropdownName.textContent = 'Guest';
+          dropdownEmail.textContent = 'Not logged in';
+          document.getElementById('orderBadge').style.display = 'none';
+          document.getElementById('wishlistBadge').style.display = 'none';
+          document.getElementById('cartBadgeDropdown').style.display = 'none';
+          logoutDropdown.style.display = 'none';
+        }
+        updateCartBadge();
+      }
+
+      // ===== LOGOUT =====
+      function showLogoutModal() {
+        const user = getLoggedInUser();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+        
+        document.getElementById('logoutUserName').textContent = user ? user.name : 'Guest';
+        document.getElementById('logoutCartCount').textContent = getCartItemCount();
+        document.getElementById('logoutWishlistCount').textContent = getWishlist().length;
+        document.getElementById('logoutOrderCount').textContent = userOrders.length;
+        
+        logoutModal.style.display = 'block';
+        dropdownMenu.classList.remove('active');
+      }
+
+      logoutDropdown.addEventListener('click', showLogoutModal);
+      
+      cancelLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logout cancelled', 'info');
+      });
+      
+      closeLogoutModal.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+      });
+
+      confirmLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logging out...', 'info');
+        setTimeout(() => {
+          logoutUser();
+          updateUI();
+          window.location.href = 'index.html';
+        }, 500);
+      });
+
+      window.addEventListener('click', function(e) {
+        if (e.target === logoutModal) logoutModal.style.display = 'none';
+        if (e.target === document.getElementById('orderDetailModal')) {
+          document.getElementById('orderDetailModal').style.display = 'none';
+        }
+      });
+
+      // ===== GET USER ORDERS =====
+      function getUserOrders() {
+        const user = getLoggedInUser();
+        if (!user) return [];
+        const orders = getOrders();
+        return orders.filter(o => o.customer.email === user.email);
+      }
+
+      // ===== RENDER ORDERS =====
+      function renderOrders() {
+        let orders = getUserOrders();
+        
+        // Apply search filter
+        if (currentSearch) {
+          const search = currentSearch.toLowerCase();
+          orders = orders.filter(o => 
+            o.orderId.toLowerCase().includes(search) ||
+            o.customer.name.toLowerCase().includes(search) ||
+            o.customer.email.toLowerCase().includes(search) ||
+            o.items.some(item => item.name.toLowerCase().includes(search))
+          );
+        }
+
+        // Apply status filter
+        if (currentFilter !== 'all') {
+          orders = orders.filter(o => o.status === currentFilter);
+        }
+
+        // Apply sorting
+        if (currentSort === 'newest') {
+          orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+        } else if (currentSort === 'oldest') {
+          orders.sort((a, b) => new Date(a.date) - new Date(b.date));
+        } else if (currentSort === 'highest') {
+          orders.sort((a, b) => b.total - a.total);
+        } else if (currentSort === 'lowest') {
+          orders.sort((a, b) => a.total - b.total);
+        }
+
+        // Update stats
+        updateStats(orders);
+
+        // Pagination
+        const totalItems = orders.length;
+        const totalPages = Math.ceil(totalItems / itemsPerPage);
+        if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+        const pageOrders = orders.slice(startIndex, endIndex);
+
+        // Update search info
+        if (currentSearch) {
+          searchInfo.style.display = 'flex';
+          searchResultText.textContent = `Found ${totalItems} order${totalItems !== 1 ? 's' : ''} for "${currentSearch}"`;
+        } else {
+          searchInfo.style.display = 'none';
+        }
+
+        // Render orders
+        if (pageOrders.length === 0) {
+          ordersContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-inbox"></i>
+              <p>No orders found</p>
+              <p style="font-size: 0.85rem; color: var(--text-light);">
+                ${currentSearch ? 'Try adjusting your search or filter.' : 'Start shopping to see your orders here!'}
+              </p>
+              <a href="index.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          `;
+          pagination.innerHTML = '';
+          return;
+        }
+
+        let html = '';
+        pageOrders.forEach(order => {
+          const statusClass = order.status || 'processing';
+          const statusIcon = {
+            'processing': '⏳',
+            'shipped': '🚚',
+            'delivered': '✅',
+            'cancelled': '❌'
+          }[statusClass] || '📦';
+
+          const statusColors = {
+            'processing': '#F59E0B',
+            'shipped': '#22D3EE',
+            'delivered': '#10B981',
+            'cancelled': '#EF4444'
+          };
+
+          html += `
+            <div class="order-card">
+              <div class="order-card-header">
+                <div class="order-meta">
+                  <span class="order-id">#${order.orderId}</span>
+                  <span class="order-date">
+                    <i class="fas fa-calendar-alt"></i> ${order.date}
+                  </span>
+                  <span class="order-items-count">
+                    <i class="fas fa-shopping-bag"></i> ${order.items.length} items
+                  </span>
+                </div>
+                <div class="order-status-badge" style="background: ${statusColors[statusClass]}20; color: ${statusColors[statusClass]};">
+                  ${statusIcon} ${statusClass.charAt(0).toUpperCase() + statusClass.slice(1)}
+                </div>
+              </div>
+              
+              <div class="order-card-body">
+                <div class="order-items-preview">
+                  ${order.items.slice(0, 3).map(item => `
+                    <span class="order-item-tag">${item.name} × ${item.quantity}</span>
+                  `).join('')}
+                  ${order.items.length > 3 ? `<span class="order-item-more">+${order.items.length - 3} more</span>` : ''}
+                </div>
+                <div class="order-total">
+                  <span class="total-label">Total</span>
+                  <span class="total-amount">₱${order.total.toLocaleString()}</span>
+                </div>
+              </div>
+              
+              <div class="order-card-footer">
+                <div class="order-customer">
+                  <i class="fas fa-user"></i> ${order.customer.name}
+                </div>
+                <div class="order-actions">
+                  <button class="btn btn-sm btn-secondary view-order-btn" data-orderid="${order.orderId}">
+                    <i class="fas fa-eye"></i> View Details
+                  </button>
+                  ${statusClass === 'processing' ? `
+                    <button class="btn btn-sm btn-danger cancel-order-btn" data-orderid="${order.orderId}">
+                      <i class="fas fa-times"></i> Cancel
+                    </button>
+                  ` : ''}
+                  ${statusClass === 'delivered' ? `
+                    <button class="btn btn-sm btn-success reorder-btn" data-orderid="${order.orderId}">
+                      <i class="fas fa-redo"></i> Reorder
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        ordersContainer.innerHTML = html;
+
+        // Render pagination
+        renderPagination(totalPages);
+
+        // Attach event listeners
+        document.querySelectorAll('.view-order-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.orderid;
+            showOrderDetails(orderId);
+          });
+        });
+
+        document.querySelectorAll('.cancel-order-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.orderid;
+            cancelOrderHandler(orderId);
+          });
+        });
+
+        document.querySelectorAll('.reorder-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.orderid;
+            reorderHandler(orderId);
+          });
+        });
+      }
+
+      // ===== UPDATE STATS =====
+      function updateStats(orders) {
+        const total = orders.length;
+        const processing = orders.filter(o => o.status === 'processing').length;
+        const shipped = orders.filter(o => o.status === 'shipped').length;
+        const delivered = orders.filter(o => o.status === 'delivered').length;
+
+        document.getElementById('totalOrdersStat').textContent = total;
+        document.getElementById('processingOrders').textContent = processing;
+        document.getElementById('shippedOrders').textContent = shipped;
+        document.getElementById('deliveredOrders').textContent = delivered;
+        document.getElementById('totalOrdersStat').style.color = 'var(--primary)';
+      }
+
+      // ===== RENDER PAGINATION =====
+      function renderPagination(totalPages) {
+        if (totalPages <= 1) {
+          pagination.innerHTML = '';
+          return;
+        }
+
+        let html = `
+          <button class="page-btn" data-page="prev" ${currentPage === 1 ? 'disabled' : ''}>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        `;
+
+        for (let i = 1; i <= totalPages; i++) {
+          html += `
+            <button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">
+              ${i}
+            </button>
+          `;
+        }
+
+        html += `
+          <button class="page-btn" data-page="next" ${currentPage === totalPages ? 'disabled' : ''}>
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        `;
+
+        pagination.innerHTML = html;
+
+        document.querySelectorAll('.page-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const page = this.dataset.page;
+            if (page === 'prev' && currentPage > 1) {
+              currentPage--;
+            } else if (page === 'next' && currentPage < totalPages) {
+              currentPage++;
+            } else if (page !== 'prev' && page !== 'next') {
+              currentPage = parseInt(page);
+            }
+            renderOrders();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      // ===== SHOW ORDER DETAILS =====
+      function showOrderDetails(orderId) {
+        const modal = document.getElementById('orderDetailModal');
+        const content = document.getElementById('orderDetailContent');
+        const order = getOrderById(orderId);
+
+        if (!order) {
+          showToast('Order not found', 'error');
+          return;
+        }
+
+        const statusColors = {
+          'processing': '#F59E0B',
+          'shipped': '#22D3EE',
+          'delivered': '#10B981',
+          'cancelled': '#EF4444'
+        };
+
+        let itemsHtml = '';
+        order.items.forEach(item => {
+          itemsHtml += `
+            <div class="detail-item">
+              <span class="detail-item-name">${item.name}</span>
+              <span class="detail-item-qty">× ${item.quantity}</span>
+              <span class="detail-item-price">₱${(item.price * item.quantity).toLocaleString()}</span>
+            </div>
+          `;
+        });
+
+        content.innerHTML = `
+          <div class="detail-header">
+            <h2>Order #${order.orderId}</h2>
+            <span class="detail-status" style="background: ${statusColors[order.status] || '#6B7280'}20; color: ${statusColors[order.status] || '#6B7280'};">
+              ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+            </span>
+          </div>
+          
+          <div class="detail-section">
+            <h4><i class="fas fa-calendar-alt"></i> Order Date</h4>
+            <p>${order.date}</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4><i class="fas fa-user"></i> Customer Information</h4>
+            <p><strong>Name:</strong> ${order.customer.name}</p>
+            <p><strong>Email:</strong> ${order.customer.email}</p>
+            <p><strong>Phone:</strong> ${order.customer.phone}</p>
+            <p><strong>Address:</strong> ${order.customer.address}</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4><i class="fas fa-shopping-bag"></i> Items</h4>
+            <div class="detail-items">
+              ${itemsHtml}
+            </div>
+          </div>
+          
+          <div class="detail-section">
+            <h4><i class="fas fa-receipt"></i> Payment Summary</h4>
+            <div class="detail-summary">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₱${order.subtotal.toLocaleString()}</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span>₱${order.shipping.toLocaleString()}</span>
+              </div>
+              <div class="summary-row total">
+                <span><strong>Total</strong></span>
+                <span><strong>₱${order.total.toLocaleString()}</strong></span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="detail-actions">
+            ${order.status === 'processing' ? `
+              <button class="btn btn-danger cancel-order-btn" data-orderid="${order.orderId}">
+                <i class="fas fa-times"></i> Cancel Order
+              </button>
+            ` : ''}
+            ${order.status === 'delivered' ? `
+              <button class="btn btn-success reorder-btn" data-orderid="${order.orderId}">
+                <i class="fas fa-redo"></i> Reorder
+              </button>
+            ` : ''}
+            <button class="btn btn-secondary" onclick="window.print()">
+              <i class="fas fa-print"></i> Print
+            </button>
+            <button class="btn btn-secondary" id="closeDetailBtn">
+              <i class="fas fa-times"></i> Close
+            </button>
+          </div>
+        `;
+
+        modal.style.display = 'block';
+
+        // Re-attach event listeners for buttons in modal
+        document.getElementById('closeDetailBtn').addEventListener('click', function() {
+          modal.style.display = 'none';
+        });
+
+        modal.querySelectorAll('.cancel-order-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.orderid;
+            modal.style.display = 'none';
+            cancelOrderHandler(orderId);
+          });
+        });
+
+        modal.querySelectorAll('.reorder-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.orderid;
+            modal.style.display = 'none';
+            reorderHandler(orderId);
+          });
+        });
+
+        // Close modal on close button click
+        document.getElementById('closeOrderDetail').addEventListener('click', function() {
+          modal.style.display = 'none';
+        });
+      }
+
+      // ===== CANCEL ORDER =====
+      function cancelOrderHandler(orderId) {
+        if (confirm(`Are you sure you want to cancel order #${orderId}?`)) {
+          const result = cancelOrder(orderId);
+          if (result.success) {
+            showToast(result.message, 'success');
+            renderOrders();
+            updateUI();
+          } else {
+            showToast(result.message, 'error');
+          }
+        }
+      }
+
+      // ===== REORDER =====
+      function reorderHandler(orderId) {
+        const order = getOrderById(orderId);
+        if (!order) {
+          showToast('Order not found', 'error');
+          return;
+        }
+
+        let added = 0;
+        order.items.forEach(item => {
+          const product = getProductById(item.id);
+          if (product && product.stock > 0) {
+            const result = addToCart(item.id, Math.min(item.quantity, product.stock));
+            if (result.success) added++;
+          }
+        });
+
+        if (added > 0) {
+          showToast(`${added} item${added > 1 ? 's' : ''} added to cart!`, 'success');
+          updateCartBadge();
+          updateUI();
+          setTimeout(() => {
+            window.location.href = 'cart.html';
+          }, 1000);
+        } else {
+          showToast('No items available for reorder', 'error');
+        }
+      }
+
+      // ===== FILTERS =====
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentFilter = this.dataset.filter;
+          currentPage = 1;
+          renderOrders();
+        });
+      });
+
+      // ===== SEARCH =====
+      searchBtn.addEventListener('click', function() {
+        currentSearch = searchInput.value.trim();
+        currentPage = 1;
+        renderOrders();
+      });
+
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          currentSearch = this.value.trim();
+          currentPage = 1;
+          renderOrders();
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        currentSearch = '';
+        currentPage = 1;
+        renderOrders();
+      });
+
+      // ===== SORT =====
+      let sortOptions = ['newest', 'oldest', 'highest', 'lowest'];
+      let sortLabels = ['Newest First', 'Oldest First', 'Highest Price', 'Lowest Price'];
+      let sortIndex = 0;
+
+      sortBtn.addEventListener('click', function() {
+        sortIndex = (sortIndex + 1) % sortOptions.length;
+        currentSort = sortOptions[sortIndex];
+        currentPage = 1;
+        this.innerHTML = `<i class="fas fa-sort"></i> ${sortLabels[sortIndex]}`;
+        renderOrders();
+        showToast(`Sorted: ${sortLabels[sortIndex]}`, 'info');
+      });
+
+      // ===== REFRESH =====
+      refreshBtn.addEventListener('click', function() {
+        renderOrders();
+        showToast('Orders refreshed', 'success');
+      });
+
+      // ===== CART BADGE =====
+      function updateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const count = getCartItemCount();
+          badge.textContent = count;
+          badge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+        const dropdownBadge = document.getElementById('cartBadgeDropdown');
+        if (dropdownBadge) {
+          const count = getCartItemCount();
+          dropdownBadge.textContent = count;
+          dropdownBadge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      // ===== TOAST =====
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        const colors = {
+          success: 'var(--success)',
+          error: 'var(--danger)',
+          info: 'var(--primary)'
+        };
+        const icons = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle'
+        };
+        toast.style.cssText = `
+          background: var(--surface);
+          color: var(--text);
+          padding: 0.75rem 1.25rem;
+          border-radius: var(--radius);
+          border-left: 4px solid ${colors[type]};
+          box-shadow: var(--shadow-lg);
+          margin-bottom: 0.75rem;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-weight: 500;
+          animation: slideUp 0.3s ease;
+          max-width: 400px;
+        `;
+        toast.innerHTML = `
+          <i class="fas ${icons[type]}" style="color: ${colors[type]};"></i>
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) toast.remove();
+        }, 4000);
+      }
+
+      // ===== DARK MODE =====
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('darkToggle').innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      document.getElementById('darkToggle').addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('quantumTheme', 'light');
+          this.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('quantumTheme', 'dark');
+          this.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+
+      // ===== INIT =====
+      renderOrders();
+      updateUI();
+      updateCartBadge();
+
+      console.log('📦 Orders page loaded');
+    })();
+  </script>
+</body>
+</html>

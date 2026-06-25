@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== SIMPLE NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container" style="justify-content: center;">
+      <href class="nav-brand" style="font-size: 1.5rem;">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN FORM ===== -->
+  <main class="container auth-page">
+    <div class="auth-container">
+      <h2 style="text-align: center; margin-bottom: 0.5rem;">
+        <i class="fas fa-sign-in-alt" style="color: var(--primary);"></i> Welcome Back
+      </h2>
+      <p style="text-align: center; color: var(--text-light); margin-bottom: 1.5rem;">
+        Sign in to continue shopping
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail"><i class="fas fa-envelope"></i> Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+        <p style="margin-top: 1rem; text-align: center; color: var(--text-light);">
+          Don't have an account? 
+          <a href="register.html" style="color: var(--primary); font-weight: 600;">Register</a>
+        </p>
+      </form>
+      <div id="loginMessage" class="auth-message"></div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    (function() {
+      const loginForm = document.getElementById('loginForm');
+      const loginMessage = document.getElementById('loginMessage');
+
+      // Check if already logged in
+      if (getLoggedInUser()) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+
+        if (!email || !password) {
+          loginMessage.textContent = '⚠️ Please fill all fields.';
+          loginMessage.style.color = 'var(--danger)';
+          return;
+        }
+
+        const user = loginUser(email, password);
+        if (user) {
+          loginMessage.textContent = '✅ Login successful! Redirecting...';
+          loginMessage.style.color = 'var(--success)';
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 800);
+        } else {
+          loginMessage.textContent = '❌ Invalid email or password.';
+          loginMessage.style.color = 'var(--danger)';
+        }
+      });
+
+      // Apply dark mode if saved
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</body>
+</html>

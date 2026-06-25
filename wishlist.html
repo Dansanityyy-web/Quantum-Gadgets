@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Wishlist</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search wishlist..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile">
+            <i class="fas fa-user"></i>
+            <span class="profile-status" id="profileStatus"></span>
+          </button>
+          
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-user-info">
+                <span class="dropdown-name" id="dropdownName">Guest</span>
+                <span class="dropdown-email" id="dropdownEmail">guest@quantum.com</span>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="profile.html" class="dropdown-item">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="orders.html" class="dropdown-item">
+              <i class="fas fa-box"></i> My Orders
+              <span class="dropdown-badge" id="orderBadge">0</span>
+            </a>
+            <a href="wishlist.html" class="dropdown-item" style="color: var(--danger);">
+              <i class="fas fa-heart"></i> Wishlist
+              <span class="dropdown-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="dropdown-badge" id="cartBadgeDropdown">0</span>
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <div class="dropdown-item logout-item" id="logoutDropdown">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== WISHLIST PAGE ===== -->
+  <main class="container wishlist-page">
+    <!-- Page Header -->
+    <div class="wishlist-header">
+      <div class="wishlist-title">
+        <h1><i class="fas fa-heart" style="color: var(--danger);"></i> My Wishlist</h1>
+        <p>Save your favorite gadgets for later</p>
+      </div>
+      <div class="wishlist-actions">
+        <button class="btn btn-secondary btn-sm" id="refreshWishlistBtn">
+          <i class="fas fa-sync"></i> Refresh
+        </button>
+        <button class="btn btn-danger btn-sm" id="clearWishlistBtn">
+          <i class="fas fa-trash"></i> Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Statistics -->
+    <div class="wishlist-stats">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="wishlistCount">0</span>
+          <span class="stat-label">Items in Wishlist</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(124, 58, 237, 0.1); color: var(--primary);">
+          <i class="fas fa-tag"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="wishlistValue">₹0</span>
+          <span class="stat-label">Total Value</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="wishlistInStock">0</span>
+          <span class="stat-label">In Stock</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(251, 191, 36, 0.1); color: #F59E0B;">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number" id="wishlistAvgRating">0.0</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <div class="wishlist-controls">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="instock">In Stock</button>
+        <button class="filter-btn" data-filter="outofstock">Out of Stock</button>
+      </div>
+      <div class="sort-group">
+        <label for="wishlistSort">Sort by</label>
+        <select id="wishlistSort">
+          <option value="date-added">Date Added</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Search Info -->
+    <div id="searchInfo" class="search-info" style="display: none;">
+      <span id="searchResultText">Showing 0 items</span>
+      <button class="btn btn-sm btn-secondary" id="clearSearchBtn">
+        <i class="fas fa-times"></i> Clear Search
+      </button>
+    </div>
+
+    <!-- Wishlist Grid -->
+    <div id="wishlistGrid" class="wishlist-grid-container">
+      <!-- Products injected by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyWishlist" class="empty-state" style="display: none;">
+      <i class="fas fa-heart" style="font-size: 4rem; opacity: 0.3; color: var(--danger);"></i>
+      <h3>Your wishlist is empty</h3>
+      <p style="color: var(--text-light);">Start adding your favorite gadgets to your wishlist!</p>
+      <a href="index.html" class="btn btn-primary">
+        <i class="fas fa-shopping-bag"></i> Browse Products
+      </a>
+    </div>
+
+    <!-- Suggested Products -->
+    <section class="suggested-products">
+      <h3><i class="fas fa-lightbulb" style="color: var(--accent);"></i> You Might Also Like</h3>
+      <div id="suggestedGrid" class="product-grid">
+        <!-- Suggested products injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogoutModal">&times;</span>
+      <div style="text-align: center;">
+        <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+        <h2>Confirm Logout</h2>
+        <p style="color: var(--text-light); margin: 0.5rem 0 1rem;">
+          Are you sure you want to log out?
+        </p>
+        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; text-align: left;">
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>👤 Logged in as</span>
+            <strong id="logoutUserName">Guest</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>🛒 Cart items</span>
+            <strong id="logoutCartCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>❤️ Wishlist items</span>
+            <strong id="logoutWishlistCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>📦 Orders placed</span>
+            <strong id="logoutOrderCount">0</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-light);">
+          <i class="fas fa-info-circle"></i> Your cart and wishlist will be saved for later.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="cancelLogout" style="flex:1;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmLogout" style="flex:1;">
+            <i class="fas fa-sign-out-alt"></i> Yes, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    (function() {
+      // ===== CHECK LOGIN =====
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // ===== DOM REFS =====
+      const wishlistGrid = document.getElementById('wishlistGrid');
+      const emptyWishlist = document.getElementById('emptyWishlist');
+      const suggestedGrid = document.getElementById('suggestedGrid');
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+      const searchInfo = document.getElementById('searchInfo');
+      const searchResultText = document.getElementById('searchResultText');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const refreshBtn = document.getElementById('refreshWishlistBtn');
+      const clearAllBtn = document.getElementById('clearWishlistBtn');
+      const wishlistSort = document.getElementById('wishlistSort');
+
+      // Profile dropdown refs
+      const profileBtn = document.getElementById('profileBtn');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      const dropdownName = document.getElementById('dropdownName');
+      const dropdownEmail = document.getElementById('dropdownEmail');
+      const profileStatus = document.getElementById('profileStatus');
+      const logoutDropdown = document.getElementById('logoutDropdown');
+      const logoutModal = document.getElementById('logoutModal');
+      const cancelLogout = document.getElementById('cancelLogout');
+      const confirmLogout = document.getElementById('confirmLogout');
+      const closeLogoutModal = document.getElementById('closeLogoutModal');
+
+      // ===== STATE =====
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let currentSort = 'date-added';
+
+      // ===== PROFILE DROPDOWN =====
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.profile-dropdown')) {
+          dropdownMenu.classList.remove('active');
+        }
+      });
+
+      // ===== UPDATE UI =====
+      function updateUI() {
+        const user = getLoggedInUser();
+        const cartCount = getCartItemCount();
+        const wishlist = getWishlist();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+
+        if (user) {
+          profileStatus.className = 'profile-status logged-in';
+          profileStatus.title = 'Logged in';
+          dropdownName.textContent = user.name;
+          dropdownEmail.textContent = user.email;
+          
+          document.getElementById('orderBadge').textContent = userOrders.length;
+          document.getElementById('orderBadge').style.display = userOrders.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('wishlistBadge').textContent = wishlist.length;
+          document.getElementById('wishlistBadge').style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('cartBadgeDropdown').textContent = cartCount;
+          document.getElementById('cartBadgeDropdown').style.display = cartCount > 0 ? 'inline-block' : 'none';
+          logoutDropdown.style.display = 'flex';
+        } else {
+          profileStatus.className = 'profile-status';
+          profileStatus.title = 'Not logged in';
+          dropdownName.textContent = 'Guest';
+          dropdownEmail.textContent = 'Not logged in';
+          document.getElementById('orderBadge').style.display = 'none';
+          document.getElementById('wishlistBadge').style.display = 'none';
+          document.getElementById('cartBadgeDropdown').style.display = 'none';
+          logoutDropdown.style.display = 'none';
+        }
+        updateCartBadge();
+      }
+
+      // ===== LOGOUT =====
+      function showLogoutModal() {
+        const user = getLoggedInUser();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+        
+        document.getElementById('logoutUserName').textContent = user ? user.name : 'Guest';
+        document.getElementById('logoutCartCount').textContent = getCartItemCount();
+        document.getElementById('logoutWishlistCount').textContent = getWishlist().length;
+        document.getElementById('logoutOrderCount').textContent = userOrders.length;
+        
+        logoutModal.style.display = 'block';
+        dropdownMenu.classList.remove('active');
+      }
+
+      logoutDropdown.addEventListener('click', showLogoutModal);
+      
+      cancelLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logout cancelled', 'info');
+      });
+      
+      closeLogoutModal.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+      });
+
+      confirmLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logging out...', 'info');
+        setTimeout(() => {
+          logoutUser();
+          updateUI();
+          window.location.href = 'index.html';
+        }, 500);
+      });
+
+      window.addEventListener('click', function(e) {
+        if (e.target === logoutModal) logoutModal.style.display = 'none';
+      });
+
+      // ===== RENDER WISHLIST =====
+      function renderWishlist() {
+        let wishlist = getWishlist();
+        const products = wishlist.map(id => getProductById(id)).filter(p => p !== null);
+        
+        // Apply search filter
+        if (currentSearch) {
+          const search = currentSearch.toLowerCase();
+          const filtered = products.filter(p => 
+            p.name.toLowerCase().includes(search) ||
+            p.category.toLowerCase().includes(search) ||
+            p.description.toLowerCase().includes(search)
+          );
+          products.length = 0;
+          products.push(...filtered);
+        }
+
+        // Apply stock filter
+        if (currentFilter === 'instock') {
+          const filtered = products.filter(p => p.stock > 0);
+          products.length = 0;
+          products.push(...filtered);
+        } else if (currentFilter === 'outofstock') {
+          const filtered = products.filter(p => p.stock <= 0);
+          products.length = 0;
+          products.push(...filtered);
+        }
+
+        // Apply sorting
+        if (currentSort === 'date-added') {
+          // Keep as is (preserve order from wishlist)
+        } else if (currentSort === 'price-low') {
+          products.sort((a, b) => a.price - b.price);
+        } else if (currentSort === 'price-high') {
+          products.sort((a, b) => b.price - a.price);
+        } else if (currentSort === 'rating') {
+          products.sort((a, b) => b.rating - a.rating);
+        } else if (currentSort === 'name') {
+          products.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        // Update stats
+        updateStats(products);
+
+        // Update search info
+        if (currentSearch) {
+          searchInfo.style.display = 'flex';
+          searchResultText.textContent = `Found ${products.length} item${products.length !== 1 ? 's' : ''} for "${currentSearch}"`;
+        } else {
+          searchInfo.style.display = 'none';
+        }
+
+        // Check if empty
+        if (products.length === 0) {
+          wishlistGrid.innerHTML = '';
+          emptyWishlist.style.display = 'block';
+          suggestedProducts();
+          return;
+        }
+
+        emptyWishlist.style.display = 'none';
+
+        // Render products
+        let html = '';
+        products.forEach(product => {
+          const inStock = product.stock > 0;
+          const inCart = isInCart(product.id);
+          const cartQty = getCartQuantity(product.id);
+
+          html += `
+            <div class="wishlist-card" data-id="${product.id}">
+              <div class="wishlist-card-image">
+                <img src="${product.image || 'assets/images/placeholder.jpg'}" alt="${product.name}" 
+                     onerror="this.src='assets/images/placeholder.jpg'" />
+                ${!inStock ? '<span class="out-of-stock-badge">Out of Stock</span>' : ''}
+                <button class="remove-wishlist-btn" data-id="${product.id}">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+              <div class="wishlist-card-body">
+                <span class="product-category">${product.category}</span>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-rating">
+                  <i class="fas fa-star" style="color: #F59E0B;"></i>
+                  <span>${product.rating}</span>
+                  <span style="color: var(--text-light); font-size: 0.8rem;">
+                    (${product.stock > 0 ? product.stock + ' in stock' : 'Out of stock'})
+                  </span>
+                </div>
+                <div class="product-price">₹${product.price.toLocaleString()}</div>
+                <div class="wishlist-card-actions">
+                  ${inStock ? `
+                    <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="${product.id}">
+                      <i class="fas fa-cart-plus"></i> ${inCart ? `+${cartQty}` : 'Add to Cart'}
+                    </button>
+                  ` : `
+                    <button class="btn btn-secondary btn-sm" disabled style="opacity: 0.5; cursor: not-allowed;">
+                      <i class="fas fa-times"></i> Out of Stock
+                    </button>
+                  `}
+                  <button class="btn btn-danger btn-sm remove-wishlist-btn" data-id="${product.id}">
+                    <i class="fas fa-heart-broken"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        wishlistGrid.innerHTML = html;
+
+        // Attach event listeners
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const result = addToCart(id, 1);
+            if (result.success) {
+              showToast(result.message, 'success');
+              renderWishlist();
+              updateCartBadge();
+              updateUI();
+            } else {
+              showToast(result.message, 'error');
+            }
+          });
+        });
+
+        document.querySelectorAll('.remove-wishlist-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            toggleWishlist(id);
+            renderWishlist();
+            updateUI();
+            showToast('Removed from wishlist', 'info');
+          });
+        });
+
+        // Show suggested products
+        suggestedProducts();
+      }
+
+      // ===== UPDATE STATS =====
+      function updateStats(products) {
+        const total = products.length;
+        const totalValue = products.reduce((sum, p) => sum + p.price, 0);
+        const inStock = products.filter(p => p.stock > 0).length;
+        const avgRating = total > 0 ? (products.reduce((sum, p) => sum + p.rating, 0) / total).toFixed(1) : '0.0';
+
+        document.getElementById('wishlistCount').textContent = total;
+        document.getElementById('wishlistValue').textContent = '₹' + totalValue.toLocaleString();
+        document.getElementById('wishlistInStock').textContent = inStock;
+        document.getElementById('wishlistAvgRating').textContent = avgRating;
+      }
+
+      // ===== SUGGESTED PRODUCTS =====
+      function suggestedProducts() {
+        const wishlist = getWishlist();
+        const allProducts = getProducts();
+        
+        // Get products not in wishlist, sorted by rating
+        const suggested = allProducts
+          .filter(p => !wishlist.includes(p.id))
+          .sort((a, b) => b.rating - a.rating)
+          .slice(0, 4);
+
+        if (suggested.length === 0) {
+          suggestedGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-light);">
+              <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--success);"></i>
+              <p>You've added all our top products to your wishlist!</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        suggested.forEach(product => {
+          html += `
+            <div class="product-card" data-id="${product.id}">
+              <img src="${product.image || 'assets/images/placeholder.jpg'}" alt="${product.name}" 
+                   class="product-image" onerror="this.src='assets/images/placeholder.jpg'" />
+              <div class="product-body">
+                <span class="product-category">${product.category}</span>
+                <h3 class="product-name">${product.name}</h3>
+                <div class="product-price">₹${product.price.toLocaleString()}</div>
+                <div class="product-rating">
+                  <i class="fas fa-star" style="color: #F59E0B;"></i> ${product.rating}
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart" data-id="${product.id}">
+                    <i class="fas fa-cart-plus"></i> Add
+                  </button>
+                  <button class="btn-wishlist add-wishlist-suggested" data-id="${product.id}">
+                    <i class="fas fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        suggestedGrid.innerHTML = html;
+
+        // Attach event listeners for suggested products
+        suggestedGrid.querySelectorAll('.btn-add-cart').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const result = addToCart(id, 1);
+            if (result.success) {
+              showToast(result.message, 'success');
+              updateCartBadge();
+              updateUI();
+            } else {
+              showToast(result.message, 'error');
+            }
+          });
+        });
+
+        suggestedGrid.querySelectorAll('.add-wishlist-suggested').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            toggleWishlist(id);
+            renderWishlist();
+            updateUI();
+            showToast('Added to wishlist ❤️', 'success');
+          });
+        });
+      }
+
+      // ===== CLEAR ALL WISHLIST =====
+      clearAllBtn.addEventListener('click', function() {
+        const wishlist = getWishlist();
+        if (wishlist.length === 0) {
+          showToast('Wishlist is already empty', 'info');
+          return;
+        }
+
+        if (confirm('⚠️ Are you sure you want to clear your entire wishlist? This action cannot be undone.')) {
+          wishlist.forEach(id => {
+            const index = wishlist.indexOf(id);
+            if (index !== -1) wishlist.splice(index, 1);
+          });
+          saveWishlist(wishlist);
+          renderWishlist();
+          updateUI();
+          showToast('Wishlist cleared', 'info');
+        }
+      });
+
+      // ===== FILTERS =====
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentFilter = this.dataset.filter;
+          renderWishlist();
+        });
+      });
+
+      // ===== SEARCH =====
+      searchBtn.addEventListener('click', function() {
+        currentSearch = searchInput.value.trim();
+        renderWishlist();
+      });
+
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          currentSearch = this.value.trim();
+          renderWishlist();
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        currentSearch = '';
+        renderWishlist();
+      });
+
+      // ===== SORT =====
+      wishlistSort.addEventListener('change', function() {
+        currentSort = this.value;
+        renderWishlist();
+      });
+
+      // ===== REFRESH =====
+      refreshBtn.addEventListener('click', function() {
+        renderWishlist();
+        showToast('Wishlist refreshed', 'success');
+      });
+
+      // ===== CART BADGE =====
+      function updateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const count = getCartItemCount();
+          badge.textContent = count;
+          badge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+        const dropdownBadge = document.getElementById('cartBadgeDropdown');
+        if (dropdownBadge) {
+          const count = getCartItemCount();
+          dropdownBadge.textContent = count;
+          dropdownBadge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      // ===== TOAST =====
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        const colors = {
+          success: 'var(--success)',
+          error: 'var(--danger)',
+          info: 'var(--primary)'
+        };
+        const icons = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle'
+        };
+        toast.style.cssText = `
+          background: var(--surface);
+          color: var(--text);
+          padding: 0.75rem 1.25rem;
+          border-radius: var(--radius);
+          border-left: 4px solid ${colors[type]};
+          box-shadow: var(--shadow-lg);
+          margin-bottom: 0.75rem;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-weight: 500;
+          animation: slideUp 0.3s ease;
+          max-width: 400px;
+        `;
+        toast.innerHTML = `
+          <i class="fas ${icons[type]}" style="color: ${colors[type]};"></i>
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) toast.remove();
+        }, 4000);
+      }
+
+      // ===== DARK MODE =====
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('darkToggle').innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      document.getElementById('darkToggle').addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('quantumTheme', 'light');
+          this.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('quantumTheme', 'dark');
+          this.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+
+      // ===== INIT =====
+      renderWishlist();
+      updateUI();
+      updateCartBadge();
+
+      console.log('❤️ Wishlist page loaded');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Checkout</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR (Simplified) ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container" style="justify-content: space-between;">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        <a href="profile.html" class="icon-btn" id="authLink">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CHECKOUT PAGE ===== -->
+  <main class="container checkout-page">
+    <!-- Page Header -->
+    <div class="checkout-header">
+      <h1><i class="fas fa-credit-card"></i> Checkout</h1>
+      <p>Complete your order with confidence</p>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="checkout-steps">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <div class="step-label">Shipping</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <div class="step-number">3</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+
+    <!-- Checkout Content -->
+    <div class="checkout-content">
+      <!-- Left Column - Forms -->
+      <div class="checkout-left">
+        <!-- ===== STEP 1: SHIPPING ===== -->
+        <div id="step1" class="checkout-step active">
+          <h2><i class="fas fa-map-marker-alt"></i> Shipping Address</h2>
+          
+          <!-- Saved Addresses -->
+          <div class="saved-addresses" id="savedAddresses">
+            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <i class="fas fa-bookmark"></i> Select a saved address or enter a new one
+            </p>
+            <div id="addressOptions" class="address-options">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="divider">OR</div>
+
+          <!-- Address Form -->
+          <form id="shippingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipName"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="shipName" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="shipEmail"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="shipEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="shipAddress1"><i class="fas fa-home"></i> Address Line 1</label>
+              <input type="text" id="shipAddress1" placeholder="Street address, P.O. Box" required />
+            </div>
+            <div class="form-group">
+              <label for="shipAddress2">Address Line 2 (Optional)</label>
+              <input type="text" id="shipAddress2" placeholder="Apartment, suite, unit, building" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipCity"><i class="fas fa-city"></i> City</label>
+                <input type="text" id="shipCity" placeholder="Mumbai" required />
+              </div>
+              <div class="form-group">
+                <label for="shipState">State</label>
+                <input type="text" id="shipState" placeholder="Maharashtra" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipPin"><i class="fas fa-map-pin"></i> PIN Code</label>
+                <input type="text" id="shipPin" placeholder="400001" required />
+              </div>
+              <div class="form-group">
+                <label for="shipPhone"><i class="fas fa-phone"></i> Phone</label>
+                <input type="tel" id="shipPhone" placeholder="9876543210" required />
+              </div>
+            </div>
+
+            <!-- Delivery Options -->
+            <div class="delivery-options">
+              <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">
+                <i class="fas fa-truck"></i> Delivery Options
+              </label>
+              <div class="delivery-option">
+                <input type="radio" name="delivery" id="deliveryStandard" value="standard" checked />
+                <label for="deliveryStandard">
+                  <strong>Standard Delivery</strong>
+                  <span>5-7 business days</span>
+                  <span class="delivery-price">Free</span>
+                </label>
+              </div>
+              <div class="delivery-option">
+                <input type="radio" name="delivery" id="deliveryExpress" value="express" />
+                <label for="deliveryExpress">
+                  <strong>Express Delivery</strong>
+                  <span>2-3 business days</span>
+                  <span class="delivery-price">₱199</span>
+                </label>
+              </div>
+              <div class="delivery-option">
+                <input type="radio" name="delivery" id="deliverySameDay" value="sameday" />
+                <label for="deliverySameDay">
+                  <strong>Same Day Delivery</strong>
+                  <span>Within 24 hours</span>
+                  <span class="delivery-price">₱499</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Special Instructions -->
+            <div class="form-group">
+              <label for="deliveryNotes"><i class="fas fa-pen"></i> Special Instructions (Optional)</label>
+              <textarea id="deliveryNotes" rows="2" placeholder="Delivery instructions, gate code, etc."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="goToPayment">
+              <i class="fas fa-arrow-right"></i> Continue to Payment
+            </button>
+          </form>
+        </div>
+
+        <!-- ===== STEP 2: PAYMENT ===== -->
+        <div id="step2" class="checkout-step">
+          <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+          
+          <div class="payment-methods">
+            <div class="payment-method">
+              <input type="radio" name="payment" id="paymentCard" value="card" checked />
+              <label for="paymentCard">
+                <i class="fas fa-credit-card"></i>
+                <div>
+                  <strong>Credit / Debit Card</strong>
+                  <span>Pay securely with your card</span>
+                </div>
+              </label>
+            </div>
+            <div class="payment-method">
+              <input type="radio" name="payment" id="paymentUPI" value="upi" />
+              <label for="paymentUPI">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                  <strong>E-PAY</strong>
+                  <span>GCash/Maya</span>
+                </div>
+              </label>
+            </div>
+            <div class="payment-method">
+              <input type="radio" name="payment" id="paymentNetbanking" value="netbanking" />
+              <label for="paymentNetbanking">
+                <i class="fas fa-university"></i>
+                <div>
+                  <strong>Net Banking</strong>
+                  <span>All major banks</span>
+                </div>
+              </label>
+            </div>
+            <div class="payment-method">
+              <input type="radio" name="payment" id="paymentCOD" value="cod" />
+              <label for="paymentCOD">
+                <i class="fas fa-money-bill-wave"></i>
+                <div>
+                  <strong>Cash on Delivery</strong>
+                  <span>Pay when you receive</span>
+                  <span style="font-size: 0.75rem; color: var(--text-light);">(Extra ₱50 charge)</span>
+                </div>
+              </label>
+            </div>
+            <div class="payment-method">
+              <input type="radio" name="payment" id="paymentWallet" value="wallet" />
+              <label for="paymentWallet">
+                <i class="fas fa-wallet"></i>
+                <div>
+                  <strong>Quantum Wallet</strong>
+                  <span id="walletBalance">Balance: ₱0</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Card Details (shown when Card is selected) -->
+          <div id="cardDetails" class="payment-details">
+            <h4>Card Details</h4>
+            <div class="form-group">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cardExpiry">Expiry Date</label>
+                <input type="text" id="cardExpiry" placeholder="MM/YY" />
+              </div>
+              <div class="form-group">
+                <label for="cardCVV">CVV</label>
+                <input type="password" id="cardCVV" placeholder="•••" maxlength="3" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cardName">Name on Card</label>
+              <input type="text" id="cardName" placeholder="John Doe" />
+            </div>
+          </div>
+
+          <!-- UPI Details -->
+          <div id="upiDetails" class="payment-details" style="display:none;">
+            <h4>UPI Payment</h4>
+            <div class="form-group">
+              <label for="upiId">UPI ID</label>
+              <input type="text" id="upiId" placeholder="example@upi" />
+              <small>Enter your UPI ID (e.g., name@googlepay)</small>
+            </div>
+          </div>
+
+          <!-- Net Banking Details -->
+          <div id="netbankingDetails" class="payment-details" style="display:none;">
+            <h4>Net Banking</h4>
+            <div class="form-group">
+              <label for="bankSelect">Select Bank</label>
+              <select id="bankSelect">
+                <option value="">Select your bank</option>
+                <option value="sbi">BDO</option>
+                <option value="hdfc">Chinabank</option>
+                <option value="icici">Landbank</option>
+                <option value="axis">EastWest</option>
+                <option value="kotak">BPI</option>
+                <option value="yes">PNB</option>
+                <option value="other">RCBC</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- COD Details -->
+          <div id="codDetails" class="payment-details" style="display:none;">
+            <div class="cod-info">
+              <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+              <p>Pay ₱<span id="codAmount">0</span> when you receive your order. 
+              <span style="display: block; font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem;">
+                Extra ₱50 COD charges will be applied.
+              </span></p>
+            </div>
+          </div>
+
+          <!-- Wallet Details -->
+          <div id="walletDetails" class="payment-details" style="display:none;">
+            <div class="wallet-info">
+              <i class="fas fa-wallet" style="color: var(--success); font-size: 2rem;"></i>
+              <div>
+                <p><strong>Quantum Wallet</strong></p>
+                <p style="color: var(--text-light);">Available Balance: <strong id="walletBalanceDetail">₱0</strong></p>
+                <p style="font-size: 0.85rem; color: var(--text-light);">
+                  <i class="fas fa-info-circle"></i> Your wallet balance will be used first.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-secondary" id="backToShipping">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button type="button" class="btn btn-primary" id="goToConfirm">
+              <i class="fas fa-check"></i> Review Order
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== STEP 3: CONFIRM ===== -->
+        <div id="step3" class="checkout-step">
+          <h2><i class="fas fa-clipboard-check"></i> Review & Confirm</h2>
+          
+          <div class="confirm-section">
+            <h4><i class="fas fa-map-marker-alt"></i> Shipping Address</h4>
+            <div id="confirmAddress" class="confirm-details">
+              <p>John Doe</p>
+              <p>123 Main Street, Apartment 4B</p>
+              <p>Mumbai, Maharashtra - 400001</p>
+              <p>📞 9876543210</p>
+            </div>
+          </div>
+
+          <div class="confirm-section">
+            <h4><i class="fas fa-truck"></i> Delivery Method</h4>
+            <div id="confirmDelivery" class="confirm-details">
+              <p>Standard Delivery (5-7 business days)</p>
+              <p>Free</p>
+            </div>
+          </div>
+
+          <div class="confirm-section">
+            <h4><i class="fas fa-credit-card"></i> Payment Method</h4>
+            <div id="confirmPayment" class="confirm-details">
+              <p>Credit / Debit Card</p>
+            </div>
+          </div>
+
+          <div class="confirm-section">
+            <h4><i class="fas fa-shopping-bag"></i> Order Summary</h4>
+            <div id="confirmItems" class="confirm-items">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="confirm-section total-section">
+            <div class="total-breakdown">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span id="confirmSubtotal">₱0</span>
+              </div>
+              <div class="total-row">
+                <span>Shipping</span>
+                <span id="confirmShipping">₱0</span>
+              </div>
+              <div class="total-row">
+                <span>Tax (18% GST)</span>
+                <span id="confirmTax">₱0</span>
+              </div>
+              <div class="total-row">
+                <span>COD Charges</span>
+                <span id="confirmCOD">₱0</span>
+              </div>
+              <div class="total-row total">
+                <span><strong>Total</strong></span>
+                <span id="confirmTotal"><strong>₱0</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-secondary" id="backToPayment">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button type="button" class="btn btn-success" id="placeOrderBtn">
+              <i class="fas fa-check-circle"></i> Place Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Order Summary (Sticky) -->
+      <div class="checkout-right">
+        <div class="order-summary-sticky">
+          <h3><i class="fas fa-shopping-bag"></i> Order Summary</h3>
+          <div id="checkoutItems" class="checkout-items">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="checkout-totals">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">₱0</span>
+            </div>
+            <div class="total-line">
+              <span>Shipping</span>
+              <span id="checkoutShipping">₱0</span>
+            </div>
+            <div class="total-line">
+              <span>Tax (18% GST)</span>
+              <span id="checkoutTax">₱0</span>
+            </div>
+            <div class="total-line">
+              <span>COD Charges</span>
+              <span id="checkoutCOD">₱0</span>
+            </div>
+            <div class="total-line grand-total">
+              <span><strong>Total</strong></span>
+              <span id="checkoutTotal"><strong>₱0</strong></span>
+            </div>
+          </div>
+
+          <!-- Promo Code -->
+          <div class="promo-section">
+            <input type="text" id="promoInput" placeholder="Enter promo code" />
+            <button id="applyPromoBtn" class="btn btn-sm btn-secondary">Apply</button>
+          </div>
+          <div id="promoMessage" style="font-size: 0.8rem; margin-top: 0.25rem;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ORDER SUCCESS MODAL ===== -->
+  <div id="successModal" class="modal">
+    <div class="modal-content success-modal">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Order Placed Successfully! 🎉</h2>
+      <p>Thank you for shopping with Quantum Gadgets</p>
+      <div class="order-details">
+        <div class="order-detail-item">
+          <span>Order ID</span>
+          <strong id="successOrderId">QG-000</strong>
+        </div>
+        <div class="order-detail-item">
+          <span>Total Amount</span>
+          <strong id="successTotal">₱0</strong>
+        </div>
+        <div class="order-detail-item">
+          <span>Delivery Date</span>
+          <strong id="successDelivery">Coming Soon</strong>
+        </div>
+        <div class="order-detail-item">
+          <span>Payment Method</span>
+          <strong id="successPayment">Credit Card</strong>
+        </div>
+      </div>
+      <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; justify-content: center;">
+        <a href="orders.html" class="btn btn-primary">
+          <i class="fas fa-box"></i> View Orders
+        </a>
+        <a href="index.html" class="btn btn-secondary">
+          <i class="fas fa-home"></i> Continue Shopping
+        </a>
+        <button onclick="window.print()" class="btn btn-secondary">
+          <i class="fas fa-print"></i> Print Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    (function() {
+      // ===== CHECK CART =====
+      const cart = getCart();
+      if (cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      // ===== DOM REFS =====
+      const step1 = document.getElementById('step1');
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+      const goToPayment = document.getElementById('goToPayment');
+      const goToConfirm = document.getElementById('goToConfirm');
+      const backToShipping = document.getElementById('backToShipping');
+      const backToPayment = document.getElementById('backToPayment');
+      const placeOrderBtn = document.getElementById('placeOrderBtn');
+      const successModal = document.getElementById('successModal');
+
+      // ===== STATE =====
+      let currentStep = 1;
+      let selectedAddress = null;
+      let promoApplied = false;
+      let promoDiscount = 0;
+      let selectedPayment = 'card';
+      let deliveryCharge = 0;
+      let codCharge = 0;
+
+      // ===== POPULATE USER INFO =====
+      const user = getLoggedInUser();
+      if (user) {
+        document.getElementById('shipName').value = user.name || '';
+        document.getElementById('shipEmail').value = user.email || '';
+      }
+
+      // ===== RENDER CART ITEMS =====
+      function renderCheckoutItems() {
+        const container = document.getElementById('checkoutItems');
+        const items = getCartDetails();
+        
+        let html = '';
+        let subtotal = 0;
+        
+        items.forEach(item => {
+          if (!item.product) return;
+          subtotal += item.itemTotal;
+          html += `
+            <div class="checkout-item">
+              <img src="${item.product.image || 'assets/images/placeholder.jpg'}" alt="${item.product.name}" />
+              <div class="checkout-item-info">
+                <span class="item-name">${item.product.name}</span>
+                <span class="item-qty">× ${item.quantity}</span>
+                <span class="item-price">₱${item.product.price.toLocaleString()}</span>
+              </div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+
+        // Calculate totals
+        const tax = Math.round(subtotal * 0.18);
+        const shipping = deliveryCharge;
+        const cod = codCharge;
+        const total = subtotal + tax + shipping + cod - promoDiscount;
+
+        // Update totals
+        document.getElementById('checkoutSubtotal').textContent = '₱' + subtotal.toLocaleString();
+        document.getElementById('checkoutShipping').textContent = '₱' + shipping.toLocaleString();
+        document.getElementById('checkoutTax').textContent = '₱' + tax.toLocaleString();
+        document.getElementById('checkoutCOD').textContent = '₱' + cod.toLocaleString();
+        document.getElementById('checkoutTotal').textContent = '₱' + total.toLocaleString();
+
+        // Store for later
+        window.checkoutData = { subtotal, tax, shipping, cod, total };
+      }
+      renderCheckoutItems();
+
+      // ===== LOAD SAVED ADDRESSES =====
+      function loadSavedAddresses() {
+        const container = document.getElementById('addressOptions');
+        const addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+        
+        if (addresses.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 1rem; color: var(--text-light);">
+              <i class="fas fa-info-circle"></i> No saved addresses. Enter a new one below.
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        addresses.forEach((addr, index) => {
+          html += `
+            <div class="address-option ${addr.default ? 'selected' : ''}" data-index="${index}">
+              <input type="radio" name="savedAddress" id="addr_${index}" value="${index}" ${addr.default ? 'checked' : ''} />
+              <label for="addr_${index}">
+                <strong>${addr.name}</strong>
+                <span>${addr.line1}${addr.line2 ? ', ' + addr.line2 : ''}</span>
+                <span>${addr.city}, ${addr.state} - ${addr.pin}</span>
+                <span>📞 ${addr.phone}</span>
+                ${addr.default ? '<span class="default-badge">Default</span>' : ''}
+              </label>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+
+        // Add event listeners
+        container.querySelectorAll('input[name="savedAddress"]').forEach(input => {
+          input.addEventListener('change', function() {
+            const index = parseInt(this.value);
+            const addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+            const addr = addresses[index];
+            if (addr) {
+              selectedAddress = addr;
+              document.getElementById('shipName').value = addr.name;
+              document.getElementById('shipEmail').value = user?.email || '';
+              document.getElementById('shipAddress1').value = addr.line1;
+              document.getElementById('shipAddress2').value = addr.line2 || '';
+              document.getElementById('shipCity').value = addr.city;
+              document.getElementById('shipState').value = addr.state;
+              document.getElementById('shipPin').value = addr.pin;
+              document.getElementById('shipPhone').value = addr.phone;
+            }
+          });
+        });
+
+        // Auto-select default
+        const defaultAddr = addresses.find(a => a.default);
+        if (defaultAddr) {
+          const index = addresses.indexOf(defaultAddr);
+          const radio = document.getElementById(`addr_${index}`);
+          if (radio) radio.checked = true;
+          radio?.dispatchEvent(new Event('change'));
+        }
+      }
+      loadSavedAddresses();
+
+      // ===== DELIVERY OPTIONS =====
+      document.querySelectorAll('input[name="delivery"]').forEach(input => {
+        input.addEventListener('change', function() {
+          const value = this.value;
+          if (value === 'standard') deliveryCharge = 0;
+          else if (value === 'express') deliveryCharge = 199;
+          else if (value === 'sameday') deliveryCharge = 499;
+          renderCheckoutItems();
+        });
+      });
+
+      // ===== PAYMENT METHODS =====
+      document.querySelectorAll('input[name="payment"]').forEach(input => {
+        input.addEventListener('change', function() {
+          selectedPayment = this.value;
+          
+          // Hide all payment details
+          document.querySelectorAll('.payment-details').forEach(el => el.style.display = 'none');
+          
+          // Show selected payment details
+          if (this.value === 'card') {
+            document.getElementById('cardDetails').style.display = 'block';
+            codCharge = 0;
+          } else if (this.value === 'upi') {
+            document.getElementById('upiDetails').style.display = 'block';
+            codCharge = 0;
+          } else if (this.value === 'netbanking') {
+            document.getElementById('netbankingDetails').style.display = 'block';
+            codCharge = 0;
+          } else if (this.value === 'cod') {
+            document.getElementById('codDetails').style.display = 'block';
+            codCharge = 50;
+            const total = window.checkoutData?.total || 0;
+            document.getElementById('codAmount').textContent = (total + 50).toLocaleString();
+          } else if (this.value === 'wallet') {
+            document.getElementById('walletDetails').style.display = 'block';
+            codCharge = 0;
+            // Show wallet balance
+            const orders = getOrders();
+            const user = getLoggedInUser();
+            const userOrders = orders.filter(o => o.customer.email === user?.email);
+            const spent = userOrders.reduce((sum, o) => sum + o.total, 0);
+            const balance = Math.floor(spent / 10);
+            document.getElementById('walletBalance').textContent = `Balance: ₱${balance}`;
+            document.getElementById('walletBalanceDetail').textContent = `₱${balance}`;
+          }
+          renderCheckoutItems();
+        });
+      });
+
+      // ===== PROMO CODE =====
+      document.getElementById('applyPromoBtn').addEventListener('click', function() {
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        const messageEl = document.getElementById('promoMessage');
+        
+        if (promoApplied) {
+          messageEl.textContent = '❌ Promo code already applied';
+          messageEl.style.color = 'var(--danger)';
+          return;
+        }
+
+        // Sample promo codes
+        const promos = {
+          'SAVE10': { discount: 0.10, message: '10% off applied!' },
+          'SAVE20': { discount: 0.20, message: '20% off applied!' },
+          'QUANTUM50': { discount: 0.50, message: '50% off applied!' },
+          'FREESHIP': { discount: 0, message: 'Free shipping applied!', freeShipping: true }
+        };
+
+        if (promos[code]) {
+          const promo = promos[code];
+          if (promo.freeShipping) {
+            deliveryCharge = 0;
+            promoDiscount = 0;
+            messageEl.textContent = '✅ ' + promo.message;
+            messageEl.style.color = 'var(--success)';
+          } else {
+            const subtotal = window.checkoutData?.subtotal || 0;
+            promoDiscount = Math.round(subtotal * promo.discount);
+            messageEl.textContent = '✅ ' + promo.message + ` (₱${promoDiscount.toLocaleString()} off)`;
+            messageEl.style.color = 'var(--success)';
+          }
+          promoApplied = true;
+          document.getElementById('promoInput').disabled = true;
+          renderCheckoutItems();
+        } else {
+          messageEl.textContent = '❌ Invalid promo code';
+          messageEl.style.color = 'var(--danger)';
+        }
+      });
+
+      // ===== STEP NAVIGATION =====
+      function goToStep(step) {
+        currentStep = step;
+        
+        // Hide all steps
+        document.querySelectorAll('.checkout-step').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        
+        // Show selected step
+        document.getElementById(`step${step}`).classList.add('active');
+        document.querySelector(`.step[data-step="${step}"]`).classList.add('active');
+        
+        // Update progress lines
+        document.querySelectorAll('.step-line').forEach((line, index) => {
+          if (index < step - 1) {
+            line.classList.add('active');
+          } else {
+            line.classList.remove('active');
+          }
+        });
+        
+        // Scroll to top
+        document.querySelector('.checkout-content').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      goToPayment.addEventListener('click', function() {
+        // Validate shipping form
+        const form = document.getElementById('shippingForm');
+        const inputs = form.querySelectorAll('input[required]');
+        let valid = true;
+        
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            input.style.borderColor = 'var(--danger)';
+            valid = false;
+          } else {
+            input.style.borderColor = '';
+          }
+        });
+        
+        if (!valid) {
+          showToast('Please fill all required fields', 'error');
+          return;
+        }
+        
+        goToStep(2);
+      });
+
+      backToShipping.addEventListener('click', () => goToStep(1));
+
+      goToConfirm.addEventListener('click', function() {
+        // Build confirmation
+        const name = document.getElementById('shipName').value;
+        const address1 = document.getElementById('shipAddress1').value;
+        const city = document.getElementById('shipCity').value;
+        const state = document.getElementById('shipState').value;
+        const pin = document.getElementById('shipPin').value;
+        const phone = document.getElementById('shipPhone').value;
+        
+        document.getElementById('confirmAddress').innerHTML = `
+          <p><strong>${name}</strong></p>
+          <p>${address1}${document.getElementById('shipAddress2').value ? ', ' + document.getElementById('shipAddress2').value : ''}</p>
+          <p>${city}, ${state} - ${pin}</p>
+          <p>📞 ${phone}</p>
+        `;
+
+        const delivery = document.querySelector('input[name="delivery"]:checked');
+        const deliveryLabel = delivery ? delivery.parentElement.querySelector('strong').textContent : 'Standard';
+        document.getElementById('confirmDelivery').innerHTML = `
+          <p>${deliveryLabel}</p>
+          <p>${deliveryCharge === 0 ? 'Free' : '₱' + deliveryCharge.toLocaleString()}</p>
+        `;
+
+        const payment = document.querySelector('input[name="payment"]:checked');
+        const paymentLabel = payment ? payment.parentElement.querySelector('strong').textContent : 'Credit/Debit Card';
+        document.getElementById('confirmPayment').innerHTML = `<p>${paymentLabel}</p>`;
+
+        // Items
+        const items = getCartDetails();
+        let itemsHtml = '';
+        items.forEach(item => {
+          if (!item.product) return;
+          itemsHtml += `
+            <div class="confirm-item">
+              <span>${item.product.name}</span>
+              <span>× ${item.quantity}</span>
+              <span>₱${item.itemTotal.toLocaleString()}</span>
+            </div>
+          `;
+        });
+        document.getElementById('confirmItems').innerHTML = itemsHtml;
+
+        // Totals
+        const data = window.checkoutData;
+        if (data) {
+          document.getElementById('confirmSubtotal').textContent = '₱' + data.subtotal.toLocaleString();
+          document.getElementById('confirmShipping').textContent = '₱' + data.shipping.toLocaleString();
+          document.getElementById('confirmTax').textContent = '₱' + data.tax.toLocaleString();
+          document.getElementById('confirmCOD').textContent = '₱' + data.cod.toLocaleString();
+          document.getElementById('confirmTotal').textContent = '₱' + data.total.toLocaleString();
+        }
+
+        goToStep(3);
+      });
+
+      backToPayment.addEventListener('click', () => goToStep(2));
+
+      // ===== PLACE ORDER =====
+      placeOrderBtn.addEventListener('click', function() {
+        const name = document.getElementById('shipName').value.trim();
+        const email = document.getElementById('shipEmail').value.trim();
+        const address = document.getElementById('shipAddress1').value.trim();
+        const city = document.getElementById('shipCity').value.trim();
+        const state = document.getElementById('shipState').value.trim();
+        const pin = document.getElementById('shipPin').value.trim();
+        const phone = document.getElementById('shipPhone').value.trim();
+
+        const fullAddress = `${address}, ${city}, ${state} - ${pin}`;
+        
+        // Create order
+        const result = createOrder({
+          name: name,
+          email: email,
+          address: fullAddress,
+          phone: phone
+        });
+
+        if (result.success) {
+          // Show success modal
+          const order = result.order;
+          document.getElementById('successOrderId').textContent = order.orderId;
+          document.getElementById('successTotal').textContent = '₱' + order.total.toLocaleString();
+          
+          // Calculate delivery date
+          const delivery = document.querySelector('input[name="delivery"]:checked');
+          let days = 7;
+          if (delivery) {
+            if (delivery.value === 'express') days = 3;
+            else if (delivery.value === 'sameday') days = 1;
+          }
+          const date = new Date();
+          date.setDate(date.getDate() + days);
+          document.getElementById('successDelivery').textContent = date.toLocaleDateString('en-IN', { 
+            day: 'numeric', month: 'long', year: 'numeric' 
+          });
+
+          const payment = document.querySelector('input[name="payment"]:checked');
+          document.getElementById('successPayment').textContent = payment ? 
+            payment.parentElement.querySelector('strong').textContent : 'Credit/Debit Card';
+
+          successModal.style.display = 'block';
+          
+          // Update cart badge
+          updateCartBadge();
+        } else {
+          showToast(result.message || 'Failed to place order', 'error');
+        }
+      });
+
+      // ===== CLOSE SUCCESS MODAL =====
+      successModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.style.display = 'none';
+          window.location.href = 'orders.html';
+        }
+      });
+
+      // ===== DARK MODE =====
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('darkToggle').innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      document.getElementById('darkToggle').addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('quantumTheme', 'light');
+          this.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('quantumTheme', 'dark');
+          this.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+
+      // ===== TOAST =====
+      function showToast(message, type = 'info') {
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        const colors = {
+          success: 'var(--success)',
+          error: 'var(--danger)',
+          info: 'var(--primary)'
+        };
+        const icons = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle'
+        };
+        toast.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: var(--surface);
+          color: var(--text);
+          padding: 0.75rem 1.25rem;
+          border-radius: var(--radius);
+          border-left: 4px solid ${colors[type] || colors.info};
+          box-shadow: var(--shadow-lg);
+          z-index: 1000;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-weight: 500;
+          animation: slideUp 0.3s ease;
+          max-width: 400px;
+        `;
+        toast.innerHTML = `
+          <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info};"></i>
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) toast.remove();
+        }, 4000);
+      }
+
+      // ===== UPDATE CART BADGE =====
+      updateCartBadge();
+
+      console.log('📦 Checkout page loaded');
+    })();
+  </script>
+</body>
+</html>

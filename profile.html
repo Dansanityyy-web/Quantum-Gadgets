@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · My Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search gadgets..." />
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button id="darkToggle" class="icon-btn" aria-label="Dark mode toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </a>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <button class="icon-btn profile-btn" id="profileBtn" aria-label="Profile" style="color: var(--primary);">
+            <i class="fas fa-user-circle"></i>
+            <span class="profile-status" id="profileStatus"></span>
+          </button>
+          
+          <!-- Dropdown Menu -->
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-header" id="dropdownHeader">
+              <div class="dropdown-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-user-info">
+                <span class="dropdown-name" id="dropdownName">Guest</span>
+                <span class="dropdown-email" id="dropdownEmail">guest@quantum.com</span>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            
+            <a href="profile.html" class="dropdown-item" style="color: var(--primary);">
+              <i class="fas fa-user-circle"></i> My Profile
+            </a>
+            <a href="orders.html" class="dropdown-item" id="ordersLink">
+              <i class="fas fa-box"></i> My Orders
+              <span class="dropdown-badge" id="orderBadge">0</span>
+            </a>
+            <a href="wishlist.html" class="dropdown-item" id="wishlistLink">
+              <i class="fas fa-heart"></i> Wishlist
+              <span class="dropdown-badge" id="wishlistBadge">0</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="dropdown-badge" id="cartBadgeDropdown">0</span>
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <div class="dropdown-item logout-item" id="logoutDropdown">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== PROFILE PAGE ===== -->
+  <main class="container profile-page">
+    <!-- Page Header -->
+    <div class="profile-header">
+      <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+      <p>Manage your account, orders, and preferences</p>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-content">
+      <!-- Left Sidebar -->
+      <aside class="profile-sidebar">
+        <!-- User Card -->
+        <div class="user-card">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+            <div class="avatar-status online"></div>
+          </div>
+          <div class="user-info">
+            <h3 id="profileName">John Doe</h3>
+            <p id="profileEmail">john@example.com</p>
+            <span class="user-role">Customer</span>
+          </div>
+          <div class="user-stats-mini">
+            <div class="stat-item">
+              <span class="stat-value" id="orderCount">0</span>
+              <span class="stat-label">Orders</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="wishlistCount">0</span>
+              <span class="stat-label">Wishlist</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="pointsCount">0</span>
+              <span class="stat-label">Points</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="profile-nav">
+          <button class="profile-nav-item active" data-tab="overview">
+            <i class="fas fa-chart-pie"></i> Overview
+          </button>
+          <button class="profile-nav-item" data-tab="orders">
+            <i class="fas fa-box"></i> Orders
+          </button>
+          <button class="profile-nav-item" data-tab="wishlist">
+            <i class="fas fa-heart"></i> Wishlist
+          </button>
+          <button class="profile-nav-item" data-tab="addresses">
+            <i class="fas fa-map-marker-alt"></i> Addresses
+          </button>
+          <button class="profile-nav-item" data-tab="settings">
+            <i class="fas fa-cog"></i> Settings
+          </button>
+          <button class="profile-nav-item logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <section class="profile-main">
+        <!-- ===== OVERVIEW TAB ===== -->
+        <div id="tab-overview" class="tab-content active">
+          <!-- Statistics Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(124, 58, 237, 0.1); color: var(--primary);">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="totalOrders">0</span>
+                <span class="stat-label">Total Orders</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                <i class="fas fa-rupee-sign"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="totalSpent">₱0</span>
+                <span class="stat-label">Total Spent</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="totalWishlist">0</span>
+                <span class="stat-label">Wishlist Items</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(34, 211, 238, 0.1); color: var(--accent);">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="avgRating">0.0</span>
+                <span class="stat-label">Average Rating</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(251, 191, 36, 0.1); color: #F59E0B;">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="loyaltyPoints">0</span>
+                <span class="stat-label">Loyalty Points</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(236, 72, 153, 0.1); color: #EC4899;">
+                <i class="fas fa-gift"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="rewardsCount">0</span>
+                <span class="stat-label">Rewards Earned</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="recent-activity">
+            <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+            <div id="recentActivityList">
+              <div class="activity-empty">
+                <i class="fas fa-inbox"></i>
+                <p>No recent activity</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ORDERS TAB ===== -->
+        <div id="tab-orders" class="tab-content">
+          <div class="tab-header">
+            <h3><i class="fas fa-box"></i> Order History</h3>
+            <div class="order-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="processing">Processing</button>
+              <button class="filter-btn" data-filter="shipped">Shipped</button>
+              <button class="filter-btn" data-filter="delivered">Delivered</button>
+            </div>
+          </div>
+          <div id="orderList">
+            <div class="order-empty">
+              <i class="fas fa-shopping-bag"></i>
+              <p>No orders yet</p>
+              <a href="index.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== WISHLIST TAB ===== -->
+        <div id="tab-wishlist" class="tab-content">
+          <div class="tab-header">
+            <h3><i class="fas fa-heart"></i> My Wishlist</h3>
+            <span id="wishlistCountDisplay">0 items</span>
+          </div>
+          <div id="wishlistGrid" class="wishlist-grid-profile">
+            <div class="wishlist-empty">
+              <i class="fas fa-heart"></i>
+              <p>Your wishlist is empty</p>
+              <a href="index.html" class="btn btn-primary">Browse Products</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ADDRESSES TAB ===== -->
+        <div id="tab-addresses" class="tab-content">
+          <div class="tab-header">
+            <h3><i class="fas fa-map-marker-alt"></i> Saved Addresses</h3>
+            <button class="btn btn-primary btn-sm" id="addAddressBtn">
+              <i class="fas fa-plus"></i> Add Address
+            </button>
+          </div>
+          <div id="addressList">
+            <div class="address-empty">
+              <i class="fas fa-map-pin"></i>
+              <p>No addresses saved</p>
+              <button class="btn btn-primary" id="addAddressBtn2">Add Your First Address</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SETTINGS TAB ===== -->
+        <div id="tab-settings" class="tab-content">
+          <div class="settings-section">
+            <h3><i class="fas fa-user-edit"></i> Profile Settings</h3>
+            <form id="profileSettingsForm">
+              <div class="form-group">
+                <label for="settingsName">Full Name</label>
+                <input type="text" id="settingsName" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="settingsEmail">Email Address</label>
+                <input type="email" id="settingsEmail" placeholder="Your email" disabled />
+                <small>Email cannot be changed</small>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Update Profile
+              </button>
+            </form>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-key"></i> Change Password</h3>
+            <form id="passwordForm">
+              <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" placeholder="Enter current password" />
+              </div>
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" placeholder="Min 6 characters" />
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm New Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm new password" />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-key"></i> Change Password
+              </button>
+            </form>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-palette"></i> Appearance</h3>
+            <div class="appearance-options">
+              <button class="appearance-btn" id="themeLight">
+                <i class="fas fa-sun"></i> Light
+              </button>
+              <button class="appearance-btn" id="themeDark">
+                <i class="fas fa-moon"></i> Dark
+              </button>
+              <button class="appearance-btn" id="themeSystem">
+                <i class="fas fa-desktop"></i> System
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-section danger-zone">
+            <h3><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> Danger Zone</h3>
+            <p>Permanently delete your account and all associated data.</p>
+            <button class="btn btn-danger" id="deleteAccountBtn">
+              <i class="fas fa-trash"></i> Delete Account
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ADDRESS MODAL ===== -->
+  <div id="addressModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeAddressModal">&times;</span>
+      <h2><i class="fas fa-map-marker-alt"></i> Add Address</h2>
+      <form id="addressForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="addrName" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label>Address Line 1</label>
+          <input type="text" id="addrLine1" placeholder="Street address" required />
+        </div>
+        <div class="form-group">
+          <label>Address Line 2 (Optional)</label>
+          <input type="text" id="addrLine2" placeholder="Apartment, suite, etc." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="addrCity" placeholder="City" required />
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" id="addrState" placeholder="State" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>PIN Code</label>
+            <input type="text" id="addrPin" placeholder="PIN code" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="addrPhone" placeholder="Phone number" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="addrDefault" /> Set as default address
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i class="fas fa-save"></i> Save Address
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogoutModal">&times;</span>
+      <div style="text-align: center;">
+        <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+        <h2>Confirm Logout</h2>
+        <p style="color: var(--text-light); margin: 0.5rem 0 1rem;">
+          Are you sure you want to log out?
+        </p>
+        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius); margin: 1rem 0; text-align: left;">
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>👤 Logged in as</span>
+            <strong id="logoutUserName">John Doe</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>🛒 Cart items</span>
+            <strong id="logoutCartCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>❤️ Wishlist items</span>
+            <strong id="logoutWishlistCount">0</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+            <span>📦 Active orders</span>
+            <strong id="logoutOrderCount">0</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-light);">
+          <i class="fas fa-info-circle"></i> Your cart and wishlist will be saved for later.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <button class="btn btn-secondary" id="cancelLogout" style="flex:1;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmLogout" style="flex:1;">
+            <i class="fas fa-sign-out-alt"></i> Yes, Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    (function() {
+      // ===== CHECK LOGIN =====
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // ===== DOM REFS =====
+      const profileName = document.getElementById('profileName');
+      const profileEmail = document.getElementById('profileEmail');
+      const settingsName = document.getElementById('settingsName');
+      const settingsEmail = document.getElementById('settingsEmail');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const logoutModal = document.getElementById('logoutModal');
+      const cancelLogout = document.getElementById('cancelLogout');
+      const confirmLogout = document.getElementById('confirmLogout');
+      const closeLogoutModal = document.getElementById('closeLogoutModal');
+
+      // Profile dropdown refs
+      const profileBtn = document.getElementById('profileBtn');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      const dropdownName = document.getElementById('dropdownName');
+      const dropdownEmail = document.getElementById('dropdownEmail');
+      const profileStatus = document.getElementById('profileStatus');
+
+      // ===== PROFILE DROPDOWN TOGGLE =====
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.profile-dropdown')) {
+          dropdownMenu.classList.remove('active');
+        }
+      });
+
+      // ===== UPDATE UI BASED ON LOGIN STATE =====
+      function updateUI() {
+        const user = getLoggedInUser();
+        const cartCount = getCartItemCount();
+        const wishlist = getWishlist();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+
+        if (user) {
+          profileStatus.className = 'profile-status logged-in';
+          profileStatus.title = 'Logged in';
+          dropdownName.textContent = user.name;
+          dropdownEmail.textContent = user.email;
+          
+          document.getElementById('orderBadge').textContent = userOrders.length;
+          document.getElementById('orderBadge').style.display = userOrders.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('wishlistBadge').textContent = wishlist.length;
+          document.getElementById('wishlistBadge').style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+          document.getElementById('cartBadgeDropdown').textContent = cartCount;
+          document.getElementById('cartBadgeDropdown').style.display = cartCount > 0 ? 'inline-block' : 'none';
+          
+          document.getElementById('ordersLink').style.display = 'flex';
+          logoutDropdown.style.display = 'flex';
+        } else {
+          profileStatus.className = 'profile-status';
+          profileStatus.title = 'Not logged in';
+          dropdownName.textContent = 'Guest';
+          dropdownEmail.textContent = 'Not logged in';
+          
+          document.getElementById('orderBadge').style.display = 'none';
+          document.getElementById('wishlistBadge').style.display = 'none';
+          document.getElementById('cartBadgeDropdown').style.display = 'none';
+          document.getElementById('ordersLink').style.display = 'none';
+          logoutDropdown.style.display = 'none';
+        }
+      }
+
+      // ===== LOGOUT HANDLER =====
+      function showLogoutModal() {
+        const user = getLoggedInUser();
+        const orders = getOrders();
+        const userOrders = user ? orders.filter(o => o.customer.email === user.email) : [];
+        
+        document.getElementById('logoutUserName').textContent = user ? user.name : 'Guest';
+        document.getElementById('logoutCartCount').textContent = getCartItemCount();
+        document.getElementById('logoutWishlistCount').textContent = getWishlist().length;
+        document.getElementById('logoutOrderCount').textContent = userOrders.length;
+        
+        logoutModal.style.display = 'block';
+        dropdownMenu.classList.remove('active');
+      }
+
+      logoutBtn.addEventListener('click', showLogoutModal);
+      document.getElementById('logoutDropdown').addEventListener('click', showLogoutModal);
+      
+      cancelLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logout cancelled', 'info');
+      });
+      
+      closeLogoutModal.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+      });
+
+      confirmLogout.addEventListener('click', function() {
+        logoutModal.style.display = 'none';
+        showToast('Logging out...', 'info');
+        setTimeout(() => {
+          logoutUser();
+          updateUI();
+          updateCartBadge();
+          window.location.href = 'index.html';
+        }, 500);
+      });
+
+      window.addEventListener('click', function(e) {
+        if (e.target === logoutModal) logoutModal.style.display = 'none';
+        if (e.target === addressModal) addressModal.style.display = 'none';
+      });
+
+      // ===== POPULATE USER INFO =====
+      function populateUserInfo() {
+        const user = getLoggedInUser();
+        if (user) {
+          profileName.textContent = user.name;
+          profileEmail.textContent = user.email;
+          settingsName.value = user.name;
+          settingsEmail.value = user.email;
+        }
+      }
+      populateUserInfo();
+
+      // ===== UPDATE STATS =====
+      function updateStats() {
+        const orders = getOrders();
+        const wishlist = getWishlist();
+        const cart = getCart();
+
+        const userOrders = orders.filter(o => o.customer.email === getLoggedInUser().email);
+        const totalOrders = userOrders.length;
+        const totalSpent = userOrders.reduce((sum, o) => sum + o.total, 0);
+
+        document.getElementById('totalOrders').textContent = totalOrders;
+        document.getElementById('totalSpent').textContent = '₱' + totalSpent.toLocaleString();
+        document.getElementById('totalWishlist').textContent = wishlist.length;
+        document.getElementById('orderCount').textContent = totalOrders;
+        document.getElementById('wishlistCount').textContent = wishlist.length;
+        document.getElementById('pointsCount').textContent = Math.floor(totalSpent / 1000);
+
+        const avgRating = userOrders.length > 0 ? (4.5 + Math.random() * 0.5).toFixed(1) : '0.0';
+        document.getElementById('avgRating').textContent = avgRating;
+        document.getElementById('loyaltyPoints').textContent = Math.floor(totalSpent / 100);
+        document.getElementById('rewardsCount').textContent = Math.floor(totalOrders / 3);
+      }
+      updateStats();
+
+      // ===== RECENT ACTIVITY =====
+      function renderRecentActivity() {
+        const container = document.getElementById('recentActivityList');
+        const orders = getOrders();
+        const userOrders = orders.filter(o => o.customer.email === getLoggedInUser().email);
+        const recent = userOrders.slice(-3).reverse();
+
+        if (recent.length === 0) {
+          container.innerHTML = `
+            <div class="activity-empty">
+              <i class="fas fa-inbox"></i>
+              <p>No recent activity</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        recent.forEach(order => {
+          html += `
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="activity-details">
+                <strong>Order #${order.orderId}</strong>
+                <span>${order.items.length} items</span>
+                <span class="activity-date">${order.date}</span>
+              </div>
+              <div class="activity-status status-${order.status}">${order.status}</div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+      renderRecentActivity();
+
+      // ===== RENDER ORDERS =====
+      function renderOrders(filter = 'all') {
+        const container = document.getElementById('orderList');
+        const orders = getOrders();
+        const userOrders = orders.filter(o => o.customer.email === getLoggedInUser().email);
+        
+        let filtered = userOrders;
+        if (filter !== 'all') {
+          filtered = userOrders.filter(o => o.status === filter);
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="order-empty">
+              <i class="fas fa-shopping-bag"></i>
+              <p>No orders ${filter !== 'all' ? 'with status "' + filter + '"' : ''}</p>
+              <a href="index.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        filtered.slice().reverse().forEach(order => {
+          const statusClass = order.status || 'processing';
+          const statusIcon = {
+            'processing': '⏳',
+            'shipped': '🚚',
+            'delivered': '✅',
+            'cancelled': '❌'
+          }[statusClass] || '📦';
+
+          html += `
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <strong>Order #${order.orderId}</strong>
+                  <span class="order-date">${order.date}</span>
+                </div>
+                <div>
+                  <span class="order-status status-${statusClass}">${statusIcon} ${statusClass.charAt(0).toUpperCase() + statusClass.slice(1)}</span>
+                  <span class="order-total">₱${order.total.toLocaleString()}</span>
+                </div>
+              </div>
+              <div class="order-items-list">
+                ${order.items.map(item => `
+                  <span class="order-item">${item.name} × ${item.quantity}</span>
+                `).join(', ')}
+              </div>
+              <div class="order-actions">
+                <button class="btn btn-sm btn-secondary" onclick="window.location.href='order-tracking.html?id=${order.orderId}'">
+                  <i class="fas fa-search"></i> View Details
+                </button>
+                ${statusClass === 'processing' ? `<button class="btn btn-sm btn-danger cancel-order" data-id="${order.orderId}">
+                  <i class="fas fa-times"></i> Cancel
+                </button>` : ''}
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('.cancel-order').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const orderId = this.dataset.id;
+            if (confirm(`Cancel order #${orderId}?`)) {
+              const result = cancelOrder(orderId);
+              if (result.success) {
+                showToast(result.message, 'success');
+                renderOrders(currentOrderFilter);
+                updateStats();
+              } else {
+                showToast(result.message, 'error');
+              }
+            }
+          });
+        });
+      }
+
+      let currentOrderFilter = 'all';
+      document.querySelectorAll('.order-filters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.order-filters .filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentOrderFilter = this.dataset.filter;
+          renderOrders(currentOrderFilter);
+        });
+      });
+      renderOrders('all');
+
+      // ===== RENDER WISHLIST =====
+      function renderWishlist() {
+        const container = document.getElementById('wishlistGrid');
+        const wishlist = getWishlist();
+        document.getElementById('wishlistCountDisplay').textContent = wishlist.length + ' items';
+
+        if (wishlist.length === 0) {
+          container.innerHTML = `
+            <div class="wishlist-empty">
+              <i class="fas fa-heart"></i>
+              <p>Your wishlist is empty</p>
+              <a href="index.html" class="btn btn-primary">Browse Products</a>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        wishlist.forEach(id => {
+          const product = getProductById(id);
+          if (!product) return;
+          html += `
+            <div class="wishlist-item">
+              <img src="${product.image || 'assets/images/placeholder.jpg'}" alt="${product.name}" />
+              <div class="wishlist-item-info">
+                <h4>${product.name}</h4>
+                <p class="price">₱${product.price.toLocaleString()}</p>
+                <div class="wishlist-item-actions">
+                  <button class="btn btn-sm btn-primary add-to-cart-wishlist" data-id="${product.id}">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                  </button>
+                  <button class="btn btn-sm btn-danger remove-wishlist" data-id="${product.id}">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('.add-to-cart-wishlist').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const result = addToCart(id, 1);
+            if (result.success) {
+              showToast(result.message, 'success');
+              updateCartBadge();
+              updateUI();
+            } else {
+              showToast(result.message, 'error');
+            }
+          });
+        });
+
+        container.querySelectorAll('.remove-wishlist').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            toggleWishlist(id);
+            renderWishlist();
+            updateStats();
+            updateUI();
+            showToast('Removed from wishlist', 'info');
+          });
+        });
+      }
+      renderWishlist();
+
+      // ===== RENDER ADDRESSES =====
+      function renderAddresses() {
+        const container = document.getElementById('addressList');
+        const addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+
+        if (addresses.length === 0) {
+          container.innerHTML = `
+            <div class="address-empty">
+              <i class="fas fa-map-pin"></i>
+              <p>No addresses saved</p>
+              <button class="btn btn-primary" id="addAddressBtn2">Add Your First Address</button>
+            </div>
+          `;
+          document.getElementById('addAddressBtn2')?.addEventListener('click', () => {
+            document.getElementById('addressModal').style.display = 'block';
+          });
+          return;
+        }
+
+        let html = '';
+        addresses.forEach((addr, index) => {
+          html += `
+            <div class="address-card ${addr.default ? 'default' : ''}">
+              <div class="address-card-header">
+                <strong>${addr.name}</strong>
+                ${addr.default ? '<span class="default-badge">Default</span>' : ''}
+              </div>
+              <div class="address-card-body">
+                <p>${addr.line1}</p>
+                ${addr.line2 ? `<p>${addr.line2}</p>` : ''}
+                <p>${addr.city}, ${addr.state} - ${addr.pin}</p>
+                <p>📞 ${addr.phone}</p>
+              </div>
+              <div class="address-card-actions">
+                ${!addr.default ? `<button class="btn btn-sm btn-secondary set-default" data-index="${index}">
+                  <i class="fas fa-check"></i> Set Default
+                </button>` : ''}
+                <button class="btn btn-sm btn-danger delete-address" data-index="${index}">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('.set-default').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.dataset.index);
+            const addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+            addresses.forEach((a, i) => a.default = (i === index));
+            localStorage.setItem('quantumAddresses', JSON.stringify(addresses));
+            renderAddresses();
+            showToast('Default address updated', 'success');
+          });
+        });
+
+        container.querySelectorAll('.delete-address').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.dataset.index);
+            if (confirm('Delete this address?')) {
+              const addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+              addresses.splice(index, 1);
+              localStorage.setItem('quantumAddresses', JSON.stringify(addresses));
+              renderAddresses();
+              showToast('Address deleted', 'info');
+            }
+          });
+        });
+      }
+      renderAddresses();
+
+      // ===== ADDRESS MODAL =====
+      const addressModal = document.getElementById('addressModal');
+      document.getElementById('addAddressBtn').addEventListener('click', () => {
+        addressModal.style.display = 'block';
+      });
+      document.getElementById('closeAddressModal').addEventListener('click', () => {
+        addressModal.style.display = 'none';
+      });
+
+      document.getElementById('addressForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const address = {
+          name: document.getElementById('addrName').value.trim(),
+          line1: document.getElementById('addrLine1').value.trim(),
+          line2: document.getElementById('addrLine2').value.trim(),
+          city: document.getElementById('addrCity').value.trim(),
+          state: document.getElementById('addrState').value.trim(),
+          pin: document.getElementById('addrPin').value.trim(),
+          phone: document.getElementById('addrPhone').value.trim(),
+          default: document.getElementById('addrDefault').checked
+        };
+
+        if (!address.name || !address.line1 || !address.city || !address.state || !address.pin || !address.phone) {
+          showToast('Please fill all required fields', 'error');
+          return;
+        }
+
+        let addresses = JSON.parse(localStorage.getItem('quantumAddresses')) || [];
+        if (address.default) {
+          addresses.forEach(a => a.default = false);
+        }
+        addresses.push(address);
+        localStorage.setItem('quantumAddresses', JSON.stringify(addresses));
+        addressModal.style.display = 'none';
+        this.reset();
+        renderAddresses();
+        showToast('Address added successfully!', 'success');
+      });
+
+      // ===== TAB SWITCHING =====
+      document.querySelectorAll('.profile-nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+          if (this.id === 'logoutBtn') return;
+          document.querySelectorAll('.profile-nav-item').forEach(i => i.classList.remove('active'));
+          this.classList.add('active');
+          const tab = this.dataset.tab;
+          document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+          document.getElementById('tab-' + tab).classList.add('active');
+        });
+      });
+
+      // ===== SETTINGS - UPDATE PROFILE =====
+      document.getElementById('profileSettingsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('settingsName').value.trim();
+        if (!name) {
+          showToast('Name cannot be empty', 'error');
+          return;
+        }
+        const user = getLoggedInUser();
+        const success = updateUser(user.id, { name: name });
+        if (success) {
+          showToast('Profile updated successfully!', 'success');
+          populateUserInfo();
+          updateUI();
+        } else {
+          showToast('Failed to update profile', 'error');
+        }
+      });
+
+      // ===== SETTINGS - CHANGE PASSWORD =====
+      document.getElementById('passwordForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const current = document.getElementById('currentPassword').value.trim();
+        const newPass = document.getElementById('newPassword').value.trim();
+        const confirm = document.getElementById('confirmPassword').value.trim();
+
+        if (!current || !newPass || !confirm) {
+          showToast('Please fill all fields', 'error');
+          return;
+        }
+        if (newPass.length < 6) {
+          showToast('Password must be at least 6 characters', 'error');
+          return;
+        }
+        if (newPass !== confirm) {
+          showToast('Passwords do not match', 'error');
+          return;
+        }
+
+        const user = getLoggedInUser();
+        const result = changePassword(user.id, current, newPass);
+        if (result.success) {
+          showToast('Password changed successfully!', 'success');
+          this.reset();
+        } else {
+          showToast(result.message, 'error');
+        }
+      });
+
+      // ===== SETTINGS - THEME =====
+      document.getElementById('themeLight').addEventListener('click', () => {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('quantumTheme', 'light');
+        showToast('Light theme applied', 'info');
+      });
+      document.getElementById('themeDark').addEventListener('click', () => {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('quantumTheme', 'dark');
+        showToast('Dark theme applied', 'info');
+      });
+      document.getElementById('themeSystem').addEventListener('click', () => {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        localStorage.removeItem('quantumTheme');
+        showToast('System theme applied', 'info');
+      });
+
+      // ===== DELETE ACCOUNT =====
+      document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+        if (confirm('⚠️ Are you sure you want to delete your account? This action cannot be undone!')) {
+          if (confirm('All your data including orders, wishlist, and addresses will be permanently deleted. Continue?')) {
+            const user = getLoggedInUser();
+            const success = deleteUser(user.id);
+            if (success) {
+              showToast('Account deleted successfully', 'success');
+              setTimeout(() => {
+                window.location.href = 'index.html';
+              }, 1500);
+            } else {
+              showToast('Cannot delete admin account', 'error');
+            }
+          }
+        }
+      });
+
+      // ===== TOAST =====
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        const colors = {
+          success: 'var(--success)',
+          error: 'var(--danger)',
+          info: 'var(--primary)'
+        };
+        const icons = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle'
+        };
+        toast.style.cssText = `
+          background: var(--surface);
+          color: var(--text);
+          padding: 0.75rem 1.25rem;
+          border-radius: var(--radius);
+          border-left: 4px solid ${colors[type]};
+          box-shadow: var(--shadow-lg);
+          margin-bottom: 0.75rem;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-weight: 500;
+          animation: slideUp 0.3s ease;
+          max-width: 400px;
+        `;
+        toast.innerHTML = `
+          <i class="fas ${icons[type]}" style="color: ${colors[type]};"></i>
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) toast.remove();
+        }, 4000);
+      }
+
+      // ===== UPDATE CART BADGE =====
+      function updateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const count = getCartItemCount();
+          badge.textContent = count;
+          badge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+        // Also update dropdown badge
+        const dropdownBadge = document.getElementById('cartBadgeDropdown');
+        if (dropdownBadge) {
+          const count = getCartItemCount();
+          dropdownBadge.textContent = count;
+          dropdownBadge.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+      }
+
+      // ===== INIT =====
+      updateUI();
+      updateCartBadge();
+
+      // ===== DARK MODE =====
+      if (localStorage.getItem('quantumTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('darkToggle').innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      document.getElementById('darkToggle').addEventListener('click', function() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('quantumTheme', 'light');
+          this.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('quantumTheme', 'dark');
+          this.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+      });
+
+      console.log('👤 Profile page loaded');
+    })();
+  </script>
+</body>
+</html>

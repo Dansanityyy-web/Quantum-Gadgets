@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Gadgets · Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <style>
+    /* Prevent flash of unstyled content */
+    [data-theme="dark"] body {
+      background-color: #0F172A !important;
+      color: #F1F5F9 !important;
+    }
+    [data-theme="dark"] .navbar {
+      background-color: #1E293B !important;
+      border-bottom-color: #334155 !important;
+    }
+    
+    /* Admin Navbar - Centered Wordmark */
+    .admin-nav .nav-container {
+      justify-content: center !important;
+    }
+    
+    .admin-nav .nav-brand {
+      font-size: 1.5rem !important;
+      cursor: default !important;
+      pointer-events: none !important;
+      color: var(--text) !important;
+    }
+    
+    .admin-nav .nav-brand i {
+      color: var(--accent) !important;
+    }
+    
+    .admin-nav .nav-brand span {
+      color: var(--text) !important;
+    }
+    
+    [data-theme="dark"] .admin-nav .nav-brand span {
+      color: #F1F5F9 !important;
+    }
+    
+    /* Admin Login Form Styles */
+    .admin-login-container {
+      max-width: 420px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .admin-login-container h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    
+    .admin-login-container p {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+    
+    .admin-login-container .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .admin-login-container .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    
+    .admin-login-container .form-group input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .admin-login-container .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+    
+    .admin-login-container .btn {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+    
+    .admin-login-message {
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: 500;
+      min-height: 28px;
+      padding: 0.5rem;
+      border-radius: var(--radius);
+    }
+    
+    .admin-login-message.error {
+      background: rgba(239, 68, 68, 0.08);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    
+    .admin-login-message.success {
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    
+    .admin-login-message.info {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--primary);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+    
+    /* Admin credentials hint */
+    .admin-credentials {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: var(--background);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+    
+    .admin-credentials strong {
+      color: var(--primary);
+    }
+    
+    .admin-credentials .copy-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      margin-left: 0.25rem;
+    }
+    
+    .admin-credentials .copy-btn:hover {
+      background: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== ADMIN NAVBAR - Clean Centered Wordmark ===== -->
+  <nav class="navbar admin-nav" id="mainNav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fas fa-bolt" style="color: var(--accent);"></i>
+        <span>Quantum Gadgets</span>
+        <span style="font-size: 0.7rem; color: var(--primary); font-weight: 400; margin-left: 0.5rem; background: var(--primary); color: white; padding: 0.1rem 0.5rem; border-radius: 50px;">Admin</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <main class="container admin-page">
+    <!-- Admin Login Required -->
+    <div id="adminLoginRequired">
+      <div class="admin-login-container">
+        <h2>
+          <i class="fas fa-shield-alt" style="color: var(--primary);"></i> Admin Access
+        </h2>
+        <p>Enter your admin credentials to continue</p>
+        
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminEmail"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="adminEmail" placeholder="admin@quantumgadgets.com" value="admin@quantumgadgets.com" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword"><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="adminPassword" placeholder="••••••••" value="admin123" />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Login to Admin
+          </button>
+        </form>
+        
+        <div id="adminLoginMessage" class="admin-login-message"></div>
+        
+        <!-- Force Create Admin Button -->
+        <button id="forceCreateAdminBtn" class="btn btn-secondary" style="width:100%; margin-top: 0.5rem; background: var(--warning); color: white;">
+          <i class="fas fa-user-shield"></i> Create Admin Account (if missing)
+        </button>
+        
+        <div class="admin-credentials">
+          <i class="fas fa-info-circle"></i> Demo Credentials:<br />
+          <strong>Email:</strong> admin@quantumgadgets.com 
+          <button class="copy-btn" onclick="copyText('admin@quantumgadgets.com')">Copy</button>
+          &nbsp;|&nbsp; 
+          <strong>Password:</strong> admin123
+          <button class="copy-btn" onclick="copyText('admin123')">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Content (Hidden by default) -->
+    <div id="adminContent" style="display:none;">
+      <div class="admin-header">
+        <h1><i class="fas fa-shield-alt" style="color: var(--accent);"></i> Admin Dashboard</h1>
+        <p id="adminWelcome">Welcome, Admin! Manage your products and inventory.</p>
+        <button id="adminLogoutBtn" class="btn btn-danger btn-sm" style="margin-top: 0.5rem;">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+
+      <!-- Admin Stats -->
+      <div class="admin-stats" id="adminStats">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Add Product Form -->
+      <section class="admin-section">
+        <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+        <form id="addProductForm" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="adminProductName" placeholder="e.g. Asus TUF Gaming A16" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="adminProductCategory" required>
+                <option value="Laptop">Laptop</option>
+                <option value="Smartphone">Smartphone</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Gaming">Gaming</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (₹)</label>
+              <input type="number" id="adminProductPrice" placeholder="49999" required />
+            </div>
+            <div class="form-group">
+              <label>Stock</label>
+              <input type="number" id="adminProductStock" placeholder="15" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="adminProductDesc" placeholder="Product description..." rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="text" id="adminProductImage" placeholder="assets/images/your-image.jpg" />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Add Product
+          </button>
+        </form>
+      </section>
+
+      <!-- Product List (with edit/delete) -->
+      <section class="admin-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <h2 style="margin-bottom: 0;"><i class="fas fa-list"></i> Manage Products</h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" id="refreshProductsBtn">
+              <i class="fas fa-sync"></i> Refresh
+            </button>
+            <button class="btn btn-danger btn-sm" id="resetProductsBtn">
+              <i class="fas fa-undo"></i> Reset to Default
+            </button>
+          </div>
+        </div>
+        <div id="adminProductList" class="admin-product-list">
+          <!-- products rendered by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span>© 2026 Quantum Gadgets — <span class="accent">Powering the Future</span></span>
+      <div class="footer-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  
+  <script>
+    (function() {
+      // ============================================
+      // DARK MODE
+      // ============================================
+      
+      const savedTheme = localStorage.getItem('quantumTheme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      // ============================================
+      // FORCE CREATE ADMIN ACCOUNT
+      // ============================================
+      
+      function ensureAdminAccount() {
+        const users = getUsers();
+        const adminExists = users.some(u => u.email === 'admin@quantumgadgets.com' && u.role === 'admin');
+        
+        if (!adminExists) {
+          // Create admin account
+          const adminUser = {
+            id: 'admin_' + Date.now(),
+            name: 'Admin',
+            email: 'admin@quantumgadgets.com',
+            password: 'admin123',
+            role: 'admin',
+            createdAt: new Date().toISOString()
+          };
+          
+          users.push(adminUser);
+          localStorage.setItem('quantumUsers', JSON.stringify(users));
+          console.log('✅ Admin account created!');
+          return true;
+        }
+        return false;
+      }
+
+      // ============================================
+      // DOM REFS
+      // ============================================
+      
+      const adminLoginRequired = document.getElementById('adminLoginRequired');
+      const adminContent = document.getElementById('adminContent');
+      const adminLoginForm = document.getElementById('adminLoginForm');
+      const adminLoginMessage = document.getElementById('adminLoginMessage');
+      const adminEmail = document.getElementById('adminEmail');
+      const adminPassword = document.getElementById('adminPassword');
+      const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+      const adminWelcome = document.getElementById('adminWelcome');
+      const productList = document.getElementById('adminProductList');
+      const addForm = document.getElementById('addProductForm');
+      const forceCreateBtn = document.getElementById('forceCreateAdminBtn');
+
+      // ============================================
+      // COPY TO CLIPBOARD
+      // ============================================
+      
+      window.copyText = function(text) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast('Copied to clipboard!', 'success');
+        }).catch(function() {
+          // Fallback
+          const input = document.createElement('input');
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          showToast('Copied to clipboard!', 'success');
+        });
+      };
+
+      // ============================================
+      // FORCE CREATE ADMIN
+      // ============================================
+      
+      forceCreateBtn.addEventListener('click', function() {
+        const created = ensureAdminAccount();
+        if (created) {
+          adminLoginMessage.className = 'admin-login-message success';
+          adminLoginMessage.textContent = '✅ Admin account created! You can now login.';
+          showToast('Admin account created successfully!', 'success');
+        } else {
+          adminLoginMessage.className = 'admin-login-message info';
+          adminLoginMessage.textContent = 'ℹ️ Admin account already exists. Please login.';
+          showToast('Admin account already exists', 'info');
+        }
+      });
+
+      // ============================================
+      // CHECK ADMIN ACCESS
+      // ============================================
+      
+      function checkAdminAccess() {
+        // Ensure admin account exists
+        ensureAdminAccount();
+        
+        const user = getLoggedInUser();
+        if (user && user.role === 'admin') {
+          adminLoginRequired.style.display = 'none';
+          adminContent.style.display = 'block';
+          adminWelcome.textContent = `Welcome back, ${user.name}! Manage your products and inventory.`;
+          renderAdminProducts();
+          renderAdminStats();
+          return true;
+        } else {
+          adminLoginRequired.style.display = 'block';
+          adminContent.style.display = 'none';
+          return false;
+        }
+      }
+
+      // ============================================
+      // ADMIN LOGIN
+      // ============================================
+      
+      adminLoginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = adminEmail.value.trim();
+        const password = adminPassword.value.trim();
+        
+        adminLoginMessage.className = 'admin-login-message';
+        adminLoginMessage.textContent = '';
+        
+        if (!email || !password) {
+          adminLoginMessage.className = 'admin-login-message error';
+          adminLoginMessage.textContent = '⚠️ Please fill all fields.';
+          return;
+        }
+        
+        // Ensure admin exists
+        ensureAdminAccount();
+        
+        // Try to login
+        const user = loginUser(email, password);
+        console.log('Login attempt:', { email, password, user });
+        
+        if (user && user.role === 'admin') {
+          adminLoginMessage.className = 'admin-login-message success';
+          adminLoginMessage.textContent = '✅ Login successful! Loading admin panel...';
+          
+          setTimeout(function() {
+            checkAdminAccess();
+            if (typeof updateCartBadge === 'function') {
+              updateCartBadge();
+            }
+            if (typeof syncAuthLink === 'function') {
+              syncAuthLink();
+            }
+          }, 600);
+        } else {
+          adminLoginMessage.className = 'admin-login-message error';
+          adminLoginMessage.textContent = '❌ Invalid admin credentials. Please try again.';
+          
+          // Debug info
+          const users = getUsers();
+          console.log('All users:', users);
+          const adminUser = users.find(u => u.email === email);
+          console.log('Found user:', adminUser);
+        }
+      });
+
+      // ============================================
+      // ADMIN LOGOUT
+      // ============================================
+      
+      adminLogoutBtn.addEventListener('click', function() {
+        if (confirm('Are you sure you want to logout from admin?')) {
+          logoutUser();
+          checkAdminAccess();
+          if (typeof updateCartBadge === 'function') {
+            updateCartBadge();
+          }
+          if (typeof syncAuthLink === 'function') {
+            syncAuthLink();
+          }
+          adminLoginMessage.className = 'admin-login-message success';
+          adminLoginMessage.textContent = '✅ Logged out successfully.';
+        }
+      });
+
+      // ============================================
+      // ADMIN STATS
+      // ============================================
+      
+      function renderAdminStats() {
+        const products = getProducts();
+        const totalProducts = products.length;
+        const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+        const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+        
+        let statsContainer = document.getElementById('adminStats');
+        if (!statsContainer) {
+          const header = document.querySelector('.admin-header');
+          if (header) {
+            statsContainer = document.createElement('div');
+            statsContainer.id = 'adminStats';
+            statsContainer.className = 'admin-stats';
+            statsContainer.style.cssText = `
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+              gap: 1rem;
+              margin: 1rem 0;
+            `;
+            header.appendChild(statsContainer);
+          }
+        }
+        
+        if (statsContainer) {
+          statsContainer.innerHTML = `
+            <div class="stat-card" style="background: var(--surface); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">${totalProducts}</div>
+              <div style="color: var(--text-light); font-size: 0.9rem;">Total Products</div>
+            </div>
+            <div class="stat-card" style="background: var(--surface); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 2rem; font-weight: 700; color: var(--success);">${totalStock}</div>
+              <div style="color: var(--text-light); font-size: 0.9rem;">Total Stock</div>
+            </div>
+            <div class="stat-card" style="background: var(--surface); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 2rem; font-weight: 700; color: var(--accent);">₹${totalValue.toLocaleString()}</div>
+              <div style="color: var(--text-light); font-size: 0.9rem;">Inventory Value</div>
+            </div>
+          `;
+        }
+      }
+
+      // ============================================
+      // ADMIN PRODUCT MANAGEMENT
+      // ============================================
+      
+      function renderAdminProducts() {
+        const products = getProducts();
+        
+        if (!products || products.length === 0) {
+          productList.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-box-open"></i>
+              <p>No products available. Add your first product!</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        products.forEach(product => {
+          const orders = getOrders();
+          const isInOrders = orders.some(order => 
+            order.items.some(item => item.id === product.id)
+          );
+          
+          html += `
+            <div class="admin-product-item" data-id="${product.id}">
+              <div class="admin-product-info">
+                <img src="${product.image || 'assets/images/placeholder.jpg'}" alt="${product.name}" 
+                     onerror="this.src='assets/images/placeholder.jpg'" />
+                <div>
+                  <h4>${product.name}</h4>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
+                    <span class="category-tag">${product.category}</span>
+                    <span class="price-tag">₹${product.price.toLocaleString()}</span>
+                    <span class="stock-tag" style="color: ${product.stock > 10 ? 'var(--success)' : 'var(--danger)'};">
+                      <i class="fas fa-box"></i> ${product.stock} in stock
+                    </span>
+                    <span style="font-size: 0.8rem; color: var(--text-light);">
+                      ⭐ ${product.rating}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-product-actions">
+                <button class="btn btn-sm btn-secondary edit-stock-btn" data-id="${product.id}">
+                  <i class="fas fa-edit"></i> Stock
+                </button>
+                <button class="btn btn-sm btn-secondary edit-price-btn" data-id="${product.id}">
+                  <i class="fas fa-tag"></i> Price
+                </button>
+                <button class="btn btn-sm btn-secondary edit-name-btn" data-id="${product.id}">
+                  <i class="fas fa-pen"></i> Name
+                </button>
+                <button class="btn btn-sm btn-danger delete-product-btn" data-id="${product.id}"
+                        ${isInOrders ? 'disabled title="Cannot delete product with existing orders"' : ''}>
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        productList.innerHTML = html;
+        attachAdminEvents();
+      }
+
+      function attachAdminEvents() {
+        // Edit Stock
+        document.querySelectorAll('.edit-stock-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const product = getProductById(id);
+            if (!product) return;
+            
+            const newStock = prompt(
+              `Update stock for "${product.name}"\nCurrent stock: ${product.stock}`,
+              product.stock
+            );
+            
+            if (newStock !== null) {
+              const stockNum = parseInt(newStock);
+              if (!isNaN(stockNum) && stockNum >= 0) {
+                const success = updateProductStock(id, stockNum);
+                if (success) {
+                  showToast(`Stock updated to ${stockNum}`, 'success');
+                  renderAdminProducts();
+                  renderAdminStats();
+                } else {
+                  showToast('Failed to update stock', 'error');
+                }
+              } else {
+                showToast('Please enter a valid number (0 or greater)', 'error');
+              }
+            }
+          });
+        });
+
+        // Edit Price
+        document.querySelectorAll('.edit-price-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const product = getProductById(id);
+            if (!product) return;
+            
+            const newPrice = prompt(
+              `Update price for "${product.name}"\nCurrent price: ₹${product.price}`,
+              product.price
+            );
+            
+            if (newPrice !== null) {
+              const priceNum = parseFloat(newPrice);
+              if (!isNaN(priceNum) && priceNum > 0) {
+                const success = updateProduct(id, { price: priceNum });
+                if (success) {
+                  showToast(`Price updated to ₹${priceNum.toLocaleString()}`, 'success');
+                  renderAdminProducts();
+                  renderAdminStats();
+                } else {
+                  showToast('Failed to update price', 'error');
+                }
+              } else {
+                showToast('Please enter a valid price (greater than 0)', 'error');
+              }
+            }
+          });
+        });
+
+        // Edit Name
+        document.querySelectorAll('.edit-name-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const product = getProductById(id);
+            if (!product) return;
+            
+            const newName = prompt(
+              `Update name for "${product.name}"`,
+              product.name
+            );
+            
+            if (newName !== null && newName.trim()) {
+              const success = updateProduct(id, { name: newName.trim() });
+              if (success) {
+                showToast(`Name updated to "${newName.trim()}"`, 'success');
+                renderAdminProducts();
+                renderAdminStats();
+              } else {
+                showToast('Failed to update name', 'error');
+              }
+            }
+          });
+        });
+
+        // Delete Product
+        document.querySelectorAll('.delete-product-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            if (this.disabled) {
+              showToast('Cannot delete product with existing orders', 'error');
+              return;
+            }
+            
+            const id = parseInt(this.dataset.id);
+            const product = getProductById(id);
+            if (!product) return;
+            
+            if (confirm(`Delete "${product.name}" permanently? This action cannot be undone.`)) {
+              const success = deleteProduct(id);
+              if (success) {
+                showToast(`"${product.name}" deleted successfully`, 'success');
+                renderAdminProducts();
+                renderAdminStats();
+              } else {
+                showToast('Failed to delete product', 'error');
+              }
+            }
+          });
+        });
+      }
+
+      // ============================================
+      // ADD PRODUCT
+      // ============================================
+      
+      addForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('adminProductName').value.trim();
+        const category = document.getElementById('adminProductCategory').value;
+        const price = parseFloat(document.getElementById('adminProductPrice').value);
+        const stock = parseInt(document.getElementById('adminProductStock').value);
+        const description = document.getElementById('adminProductDesc').value.trim();
+        const image = document.getElementById('adminProductImage').value.trim();
+        
+        if (!name) {
+          showToast('Product name is required', 'error');
+          return;
+        }
+        
+        if (isNaN(price) || price <= 0) {
+          showToast('Please enter a valid price', 'error');
+          return;
+        }
+        
+        if (isNaN(stock) || stock < 0) {
+          showToast('Please enter a valid stock quantity', 'error');
+          return;
+        }
+        
+        const newProduct = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: name,
+          category: category,
+          price: price,
+          stock: stock,
+          description: description || 'No description provided.',
+          image: image || 'assets/images/placeholder.jpg',
+          rating: (4 + Math.random() * 0.9).toFixed(1)
+        };
+        
+        const result = addProduct(newProduct);
+        if (result) {
+          showToast(`"${name}" added successfully!`, 'success');
+          addForm.reset();
+          renderAdminProducts();
+          renderAdminStats();
+        } else {
+          showToast('Failed to add product', 'error');
+        }
+      });
+
+      // ============================================
+      // REFRESH & RESET
+      // ============================================
+      
+      document.getElementById('refreshProductsBtn')?.addEventListener('click', function() {
+        renderAdminProducts();
+        renderAdminStats();
+        showToast('Products refreshed', 'success');
+      });
+
+      document.getElementById('resetProductsBtn')?.addEventListener('click', function() {
+        if (confirm('⚠️ This will reset all products to default. Current products will be lost. Continue?')) {
+          if (confirm('Are you sure? This action cannot be undone.')) {
+            resetProducts();
+            renderAdminProducts();
+            renderAdminStats();
+            showToast('Products reset to default', 'success');
+          }
+        }
+      });
+
+      // ============================================
+      // TOAST
+      // ============================================
+      
+      function showToast(message, type = 'info') {
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        const colors = {
+          success: 'var(--success)',
+          error: 'var(--danger)',
+          info: 'var(--primary)'
+        };
+        const icons = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle'
+        };
+        toast.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background: var(--surface);
+          color: var(--text);
+          padding: 0.75rem 1.25rem;
+          border-radius: var(--radius);
+          border-left: 4px solid ${colors[type] || colors.info};
+          box-shadow: var(--shadow-lg);
+          z-index: 1000;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-weight: 500;
+          animation: slideUp 0.3s ease;
+          max-width: 400px;
+        `;
+        toast.innerHTML = `
+          <i class="fas ${icons[type] || icons.info}" style="color: ${colors[type] || colors.info};"></i>
+          <span>${message}</span>
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.2rem;margin-left:auto;">×</button>
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) toast.remove();
+        }, 4000);
+      }
+
+      // ============================================
+      // INIT
+      // ============================================
+      
+      // Ensure admin account exists on load
+      ensureAdminAccount();
+      
+      // Check admin access
+      checkAdminAccess();
+      
+      // Update cart badge
+      if (typeof updateCartBadge === 'function') {
+        updateCartBadge();
+      }
+      
+      // Sync auth link
+      if (typeof syncAuthLink === 'function') {
+        syncAuthLink();
+      }
+
+      console.log('🔐 Admin panel loaded');
+      console.log('👤 Admin exists:', getUsers().some(u => u.email === 'admin@quantumgadgets.com' && u.role === 'admin'));
+    })();
+  </script>
+</body>
+</html>
